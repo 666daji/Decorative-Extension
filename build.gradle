@@ -38,6 +38,9 @@ repositories {
         name = "Terraformers"
         url = "https://maven.terraformersmc.com/"
     }
+    flatDir {
+        dirs "libs"
+    }
 }
 
 dependencies {
@@ -52,6 +55,10 @@ dependencies {
     modImplementation "com.terraformersmc:modmenu:${project.mod_menu_version}"
 
     modApi "maven.modrinth:decorative-food:${project.decorative_food_version}"
+
+//    modImplementation "maven.modrinth:tw-core:${project.tw_core_version}"
+    // Quickly apply when updating the tw-core locally
+    modImplementation "org.twcore:tw-core:${project.tw_core_version}"
 }
 
 processResources {

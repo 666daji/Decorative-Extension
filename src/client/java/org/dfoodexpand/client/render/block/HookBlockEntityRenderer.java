@@ -1,4 +1,4 @@
-package org.dfoodexpand.client.render.blockentity;
+package org.dfoodexpand.client.render.block;
 
 import net.minecraft.block.BlockState;
 import net.minecraft.client.render.RenderLayers;
@@ -119,6 +119,10 @@ public class HookBlockEntityRenderer implements BlockEntityRenderer<HookBlockEnt
             default -> 0.0f;
         };
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(rotationY));
+
+        if (state.get(HookBlock.HAS_CHAIN)) {
+            matrices.translate(0, -0.1, 0);
+        }
 
         // 应用物品特定变换
         applyTransformation(stack, matrices);

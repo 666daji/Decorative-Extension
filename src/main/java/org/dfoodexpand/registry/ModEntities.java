@@ -13,7 +13,7 @@ import org.dfoodexpand.entity.ChairEntity;
 
 public class ModEntities {
     public static final EntityType<ChairEntity> CHAIR = register("chair", FabricEntityTypeBuilder.<ChairEntity>create(SpawnGroup.MISC, (ChairEntity::new))
-            .dimensions(EntityDimensions.fixed(0.0f, 0.0f)) // 无碰撞箱
+            .dimensions(EntityDimensions.fixed(0.0f, 0.0f))
             .trackRangeBlocks(10)
             .trackedUpdateRate(1)
             .build());

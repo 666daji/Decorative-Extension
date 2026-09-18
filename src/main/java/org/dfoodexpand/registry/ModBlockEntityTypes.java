@@ -14,11 +14,16 @@ public class ModBlockEntityTypes {
             HangingHookBlockEntity::new, ModBlocks.IRON_HANGING_HOOK, ModBlocks.COPPER_HANGING_HOOK,
             ModBlocks.IRON_RACK_HANGING_HOOK, ModBlocks.COPPER_RACK_HANGING_HOOK
     ));
+
     public static final BlockEntityType<PicnicBasketBlockEntity> PICNIC_BASKET = register("picnic_basket", BlockEntityType.Builder.create(
             PicnicBasketBlockEntity::new, PicnicBasketBlock.getAll()
     ));
+
     public static final BlockEntityType<HookBlockEntity> HOOK = register("hook", BlockEntityType.Builder.create(
             HookBlockEntity::new, ModBlocks.HOOK));
+
+    public static final BlockEntityType<EggCartonBlockEntity> EGG_CARTON = register("egg_carton", BlockEntityType.Builder.create(
+            EggCartonBlockEntity::new, ModBlocks.EGG_CARTON));
 
     private static <T extends BlockEntity> BlockEntityType<T> register(String id, BlockEntityType.Builder<T> builder) {
         return Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(ThreedFood.MOD_ID, id), builder.build(null));

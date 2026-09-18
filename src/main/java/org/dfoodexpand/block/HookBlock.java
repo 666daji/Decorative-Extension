@@ -11,6 +11,7 @@ import net.minecraft.item.Items;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
+import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
@@ -35,7 +36,9 @@ import java.util.Set;
 public class HookBlock extends BlockWithEntity {
     private static final Set<Item> TWO_BLOCK_SPACE_ITEMS = new HashSet<>();
     public static final DirectionProperty FACING = Properties.HOPPER_FACING;
+    public static final BooleanProperty HAS_CHAIN = BooleanProperty.of("has_chain");
     protected static final VoxelShape SHAPE = Block.createCuboidShape(6.5, 8.0, 6.5, 9.5, 16.0, 9.5);
+    protected static final VoxelShape SHAPE_MORE = Block.createCuboidShape(6.5, 6.0, 6.5, 9.5, 16.0, 9.5);
 
     public HookBlock(Settings settings) {
         super(settings);
@@ -62,12 +65,16 @@ public class HookBlock extends BlockWithEntity {
 
     @Override
     public boolean canPlaceAt(BlockState state, WorldView world, BlockPos pos) {
-        return world.getBlockState(pos.up()).isOf(Blocks.CHAIN);
+        if (state.isOf(Blocks.CHAIN) && state.get(ChainBlock.AXIS).isVertical()) {
+            return false;
+        }
+
+        return !world.getBlockState(pos.up()).isReplaceable();
     }
 
     @Override
     public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return SHAPE;
+        return state.get(HAS_CHAIN)? SHAPE_MORE : SHAPE;
     }
 
     @Override
@@ -130,7 +137,8 @@ public class HookBlock extends BlockWithEntity {
 
     @Override
     public @Nullable BlockState getPlacementState(ItemPlacementContext ctx) {
-        return getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing());
+        return getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing())
+                .with(HAS_CHAIN, !ctx.getWorld().getBlockState(ctx.getBlockPos().up()).isOf(Blocks.CHAIN));
     }
 
     @Override
@@ -140,7 +148,7 @@ public class HookBlock extends BlockWithEntity {
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, HAS_CHAIN);
     }
 
     @Override

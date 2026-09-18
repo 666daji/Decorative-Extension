@@ -34,6 +34,9 @@
   "block.dfood_expand.bamboo_chair": "竹子椅子",
 
   "block.dfood_expand.hook": "钩子",
+  "block.dfood_expand.egg_carton": "鸡蛋盒",
+
+  "tooltip.dfoodexpand.egg_carton.content": "%s x%d",
 
   "config.jade.plugin_dfood_expand": "TW的装饰扩展",
   "config.jade.plugin_dfood_expand.picnic_basket": "野餐篮操作提示",
@@ -41,7 +44,7 @@
   "jade.dfood_expand.basket.remove_carpet": "潜行时使用左键轻击拆除染色地毯",
   "jade.dfood_expand.basket.add_carpet": "可以使用染色地毯覆盖",
 
-  "modmenu.nameTranslation.tw-decorative-extension": "TW的装饰扩展",
-  "modmenu.descriptionTranslation.tw-decorative-extension": "基于装饰性食物的装饰模组，而非纯装饰!",
-  "modmenu.summaryTranslation.tw-decorative-extension": "基于装饰性食物的装饰模组，而非纯装饰!"
+  "modmenu.nameTranslation.tw-decoration-extension": "TW的装饰扩展",
+  "modmenu.descriptionTranslation.tw-decoration-extension": "基于装饰性食物的装饰模组，而非纯装饰!",
+  "modmenu.summaryTranslation.tw-decoration-extension": "基于装饰性食物的装饰模组，而非纯装饰!"
 }

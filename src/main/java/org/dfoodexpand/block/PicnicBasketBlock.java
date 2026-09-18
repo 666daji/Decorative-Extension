@@ -32,6 +32,7 @@ import org.dfood.util.DFoodUtils;
 import org.dfoodexpand.block.entity.PicnicBasketBlockEntity;
 import org.dfoodexpand.registry.ModBlocks;
 import org.jetbrains.annotations.Nullable;
+import org.twcore.api.block.HaveClickInteractBlock;
 
 import java.util.*;
 

@@ -39,3 +39,10 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+# design docs (not committed)
+
+/design-docs/
+
+# local dependencies (not committed)
+
+/libs/

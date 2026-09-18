@@ -47,6 +47,9 @@ public class ModItems {
     // 钩子
     public static final Item HOOK = registerItem(ModBlocks.HOOK, new Item.Settings());
 
+    // 鸡蛋盒子
+    public static final Item EGG_CARTON = registerItem(ModBlocks.EGG_CARTON, new Item.Settings());
+
     private static Item registerItem(Block block){
         return registerItem(block, new Item.Settings());
     }

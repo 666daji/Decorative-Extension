@@ -32,7 +32,7 @@
   "jade.dfood_expand.basket.remove_carpet": "웅크리고 좌클릭하면 염색된 카펫 제거",
   "jade.dfood_expand.basket.add_carpet": "염색된 카펫으로 덮을 수 있음",
 
-  "modmenu.nameTranslation.tw-decorative-extension": "TW의 장식 확장",
-  "modmenu.descriptionTranslation.tw-decorative-extension": "장식용 음식에 기반한 장식 모드, 순수한 장식이 아닙니다!",
-  "modmenu.summaryTranslation.tw-decorative-extension": "장식용 음식에 기반한 장식 모드, 순수한 장식이 아닙니다!"
+  "modmenu.nameTranslation.tw-decoration-extension": "TW의 장식 확장",
+  "modmenu.descriptionTranslation.tw-decoration-extension": "장식용 음식에 기반한 장식 모드, 순수한 장식이 아닙니다!",
+  "modmenu.summaryTranslation.tw-decoration-extension": "장식용 음식에 기반한 장식 모드, 순수한 장식이 아닙니다!"
 }

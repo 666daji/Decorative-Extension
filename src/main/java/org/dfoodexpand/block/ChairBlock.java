@@ -14,6 +14,8 @@ import net.minecraft.util.BlockRotation;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import org.dfoodexpand.entity.ChairEntity;
 
@@ -22,7 +24,7 @@ public class ChairBlock extends Block {
 
     public ChairBlock(Settings settings) {
         super(settings);
-        setDefaultState(getStateManager().getDefaultState().with(FACING, net.minecraft.util.math.Direction.NORTH));
+        setDefaultState(getStateManager().getDefaultState().with(FACING, Direction.NORTH));
     }
 
     @Override
@@ -40,7 +42,7 @@ public class ChairBlock extends Block {
         if (world.isClient) return ActionResult.SUCCESS;
 
         // 检查是否已经有椅子实体存在
-        if (!world.getEntitiesByClass(ChairEntity.class, new net.minecraft.util.math.Box(pos), e -> true).isEmpty()) {
+        if (!world.getEntitiesByClass(ChairEntity.class, new Box(pos), e -> true).isEmpty()) {
             return ActionResult.PASS; // 已经有椅子了
         }
 

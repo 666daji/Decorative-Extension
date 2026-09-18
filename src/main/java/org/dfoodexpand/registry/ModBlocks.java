@@ -11,13 +11,13 @@ import org.dfoodexpand.block.*;
 public class ModBlocks {
     // 挂钩
     public static final Block IRON_HANGING_HOOK = register("iron_hanging_hook", new HangingHookBlock(AbstractBlock.Settings.create()
-            .mapColor(MapColor.OAK_TAN).strength(1.0F, 3.0F).sounds(BlockSoundGroup.COPPER).nonOpaque()));
+            .mapColor(MapColor.OAK_TAN).strength(1.0F, 6.0F).sounds(BlockSoundGroup.COPPER).nonOpaque()));
     public static final Block COPPER_HANGING_HOOK = register("copper_hanging_hook", new HangingHookBlock(AbstractBlock.Settings.create()
-            .mapColor(MapColor.ORANGE).strength(1.0F, 6.0F).sounds(BlockSoundGroup.COPPER).nonOpaque()));
-    public static final Block IRON_RACK_HANGING_HOOK = register("iron_rack_hanging_hook", new HangingHookBlock(AbstractBlock.Settings.create()
-            .mapColor(MapColor.OAK_TAN).strength(1.0F, 3.0F).sounds(BlockSoundGroup.WOOD).nonOpaque()));
-    public static final Block COPPER_RACK_HANGING_HOOK = register("copper_rack_hanging_hook", new HangingHookBlock(AbstractBlock.Settings.create()
-            .mapColor(MapColor.ORANGE).strength(1.0F, 6.0F).sounds(BlockSoundGroup.WOOD).nonOpaque()));
+            .mapColor(MapColor.ORANGE).strength(1.0F, 3.0F).sounds(BlockSoundGroup.COPPER).nonOpaque()));
+    public static final Block IRON_RACK_HANGING_HOOK = register("iron_rack_hanging_hook", new HangingHookBlock(AbstractBlock.Settings.copy(IRON_HANGING_HOOK)
+            .sounds(BlockSoundGroup.WOOD)));
+    public static final Block COPPER_RACK_HANGING_HOOK = register("copper_rack_hanging_hook", new HangingHookBlock(AbstractBlock.Settings.copy(COPPER_HANGING_HOOK)
+            .sounds(BlockSoundGroup.WOOD)));
 
     // 野餐篮
     public static final Block PICNIC_BASKET = register("picnic_basket", new PicnicBasketBlock(AbstractBlock.Settings.create()
@@ -57,32 +57,38 @@ public class ModBlocks {
 
     // 椅子
     public static final Block BIRCH_CHAIR = register("birch_chair", new ChairBlock(
-            AbstractBlock.Settings.create().mapColor(MapColor.PALE_YELLOW).strength(1.0F, 2.0F).sounds(BlockSoundGroup.WOOD).nonOpaque()
+            AbstractBlock.Settings.create().mapColor(MapColor.PALE_YELLOW)
+                    .strength(1.0F, 2.0F).sounds(BlockSoundGroup.WOOD).nonOpaque()
     ));
     public static final Block JUNGLE_CHAIR = register("jungle_chair", new ChairBlock(
-            AbstractBlock.Settings.create().mapColor(MapColor.DIRT_BROWN).strength(1.0F, 2.0F).sounds(BlockSoundGroup.WOOD).nonOpaque()
+            AbstractBlock.Settings.copy(BIRCH_CHAIR).mapColor(MapColor.DIRT_BROWN)
     ));
     public static final Block ACACIA_CHAIR = register("acacia_chair", new ChairBlock(
-            AbstractBlock.Settings.create().mapColor(MapColor.ORANGE).strength(1.0F, 2.0F).sounds(BlockSoundGroup.WOOD).nonOpaque()
+            AbstractBlock.Settings.copy(BIRCH_CHAIR).mapColor(MapColor.ORANGE)
     ));
     public static final Block OAK_CHAIR = register("oak_chair", new ChairBlock(
-            AbstractBlock.Settings.create().mapColor(MapColor.OAK_TAN).strength(1.0F, 2.0F).sounds(BlockSoundGroup.WOOD).nonOpaque()
+            AbstractBlock.Settings.copy(BIRCH_CHAIR).mapColor(MapColor.OAK_TAN)
     ));
     public static final Block DARK_OAK_CHAIR = register("dark_oak_chair", new ChairBlock(
-            AbstractBlock.Settings.create().mapColor(MapColor.BROWN).strength(1.0F, 2.0F).sounds(BlockSoundGroup.WOOD).nonOpaque()
+            AbstractBlock.Settings.copy(BIRCH_CHAIR).mapColor(MapColor.BROWN)
     ));
     public static final Block CHERRY_CHAIR = register("cherry_chair", new ChairBlock(
-            AbstractBlock.Settings.create().mapColor(MapColor.TERRACOTTA_WHITE).strength(1.0F, 2.0F).sounds(BlockSoundGroup.CHERRY_WOOD).nonOpaque()
+            AbstractBlock.Settings.copy(BIRCH_CHAIR).mapColor(MapColor.TERRACOTTA_WHITE).sounds(BlockSoundGroup.CHERRY_WOOD)
     ));
     public static final Block SPRUCE_CHAIR = register("spruce_chair", new ChairBlock(
-            AbstractBlock.Settings.create().mapColor(MapColor.SPRUCE_BROWN).strength(1.0F, 2.0F).sounds(BlockSoundGroup.WOOD).nonOpaque()
+            AbstractBlock.Settings.copy(BIRCH_CHAIR).mapColor(MapColor.SPRUCE_BROWN)
     ));
     public static final Block BAMBOO_CHAIR = register("bamboo_chair", new ChairBlock(
-            AbstractBlock.Settings.create().mapColor(MapColor.YELLOW).strength(1.0F, 2.0F).sounds(BlockSoundGroup.BAMBOO_WOOD).nonOpaque()
+            AbstractBlock.Settings.copy(BIRCH_CHAIR).mapColor(MapColor.YELLOW).sounds(BlockSoundGroup.BAMBOO_WOOD)
     ));
 
     // 钩子
-    public static final Block HOOK = register("hook", new HookBlock(AbstractBlock.Settings.create()));
+    public static final Block HOOK = register("hook", new HookBlock(AbstractBlock.Settings.create().nonOpaque()
+            .sounds(BlockSoundGroup.METAL).strength(4.0F, 3.0F)));
+
+    // 鸡蛋盒子
+    public static final Block EGG_CARTON = register("egg_carton", new EggCartonBlock(AbstractBlock.Settings.create().nonOpaque()
+            .sounds(BlockSoundGroup.WOOL).strength(1.0F, 1.0F).nonOpaque()));
 
     private static Block register(String id, Block block) {
         return Registry.register(Registries.BLOCK, new Identifier(DFoodExpand.MOD_ID, id), block);

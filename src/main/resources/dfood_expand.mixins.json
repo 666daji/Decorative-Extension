@@ -4,9 +4,8 @@
   "package": "org.dfoodexpand.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "AbstractSignBlockMixin",
     "ChickenEntityMixin",
-    "ServerPlayerInteractionManagerMixin"
+    "FlowerPotBlockAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

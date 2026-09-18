@@ -50,6 +50,7 @@ public class ModItemGroups {
                             entries.add(ModItems.BAMBOO_CHAIR);
 
                             entries.add(ModItems.HOOK);
+                            entries.add(ModItems.EGG_CARTON);
                         }))
                         .build()
         );

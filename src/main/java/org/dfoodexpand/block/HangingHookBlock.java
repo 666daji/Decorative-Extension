@@ -25,7 +25,7 @@ import net.minecraft.world.WorldAccess;
 import net.minecraft.world.WorldView;
 import org.dfood.util.DFoodUtils;
 import org.dfoodexpand.block.entity.HangingHookBlockEntity;
-import org.dfoodexpand.registry.ModTags;
+import org.dfoodexpand.registry.ModItemTags;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashSet;
@@ -75,7 +75,7 @@ public class HangingHookBlock extends BlockWithEntity {
 
         if (hookStack.isEmpty()) {
             // 挂钩为空，尝试悬挂物品
-            if (!handStack.isEmpty() && handStack.isIn(ModTags.HANGABLE_ITEMS)) {
+            if (!handStack.isEmpty() && handStack.isIn(ModItemTags.HANGABLE_ITEMS)) {
                 // 检查是否需要两格空间
                 if (needsTwoBlockSpace(handStack)) {
                     // 检查下方是否为空气

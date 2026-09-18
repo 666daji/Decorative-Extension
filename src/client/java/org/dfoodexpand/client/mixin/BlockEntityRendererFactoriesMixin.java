@@ -4,7 +4,7 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
-import org.dfoodexpand.client.render.blockentity.*;
+import org.dfoodexpand.client.render.block.*;
 import org.dfoodexpand.registry.ModBlockEntityTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -22,5 +22,6 @@ public abstract class BlockEntityRendererFactoriesMixin {
         register(ModBlockEntityTypes.HANGING_HOOK, HangingHookBlockEntityRenderer::new);
         register(ModBlockEntityTypes.PICNIC_BASKET, PicnicBasketBlockEntityRenderer::new);
         register(ModBlockEntityTypes.HOOK, HookBlockEntityRenderer::new);
+        register(ModBlockEntityTypes.EGG_CARTON, EggCartonBlockEntityRenderer::new);
     }
 }

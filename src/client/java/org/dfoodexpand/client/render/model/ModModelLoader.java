@@ -5,6 +5,7 @@ import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
 import org.dfoodexpand.block.entity.PicnicBasketBlockEntity;
+import org.dfoodexpand.client.render.block.EggCartonBlockEntityRenderer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +19,7 @@ public class ModModelLoader implements ModelLoadingPlugin {
     @Override
     public void onInitializeModelLoader(Context context) {
         registryAllBasket();
+        registryEggCartonSpecialModel();
 
         context.addModels(MODELS_TO_LOAD.toArray(new Identifier[0]));
     }
@@ -29,6 +31,10 @@ public class ModModelLoader implements ModelLoadingPlugin {
                 MODELS_TO_LOAD.add(createBasketPlaceModel(item, l));
             }
         }
+    }
+
+    private static void registryEggCartonSpecialModel() {
+        MODELS_TO_LOAD.add(EggCartonBlockEntityRenderer.TURTLE_EGG_MODEL);
     }
 
     /**

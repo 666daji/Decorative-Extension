@@ -1,8 +1,12 @@
 {
   "variants": {
-    "facing=north": { "model": "dfood_expand:block/hook", "y": 90},
-    "facing=east":  { "model": "dfood_expand:block/hook", "y": 180 },
-    "facing=south": { "model": "dfood_expand:block/hook", "y": 270 },
-    "facing=west":  { "model": "dfood_expand:block/hook"}
+    "facing=north,has_chain=false": { "model": "dfood_expand:block/hook", "y": 90 },
+    "facing=east,has_chain=false": { "model": "dfood_expand:block/hook", "y": 180 },
+    "facing=south,has_chain=false": { "model": "dfood_expand:block/hook", "y": 270 },
+    "facing=west,has_chain=false": { "model": "dfood_expand:block/hook" },
+    "facing=north,has_chain=true": { "model": "dfood_expand:block/hook_has_chain", "y": 90 },
+    "facing=east,has_chain=true": { "model": "dfood_expand:block/hook_has_chain", "y": 180 },
+    "facing=south,has_chain=true": { "model": "dfood_expand:block/hook_has_chain", "y": 270 },
+    "facing=west,has_chain=true": { "model": "dfood_expand:block/hook_has_chain" }
   }
 }

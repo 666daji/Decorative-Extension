@@ -1,4 +1,4 @@
-package org.dfoodexpand.client.render.blockentity;
+package org.dfoodexpand.client.render.block;
 
 import net.minecraft.block.BlockState;
 import net.minecraft.client.render.RenderLayers;
