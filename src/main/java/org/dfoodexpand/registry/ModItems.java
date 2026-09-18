@@ -50,6 +50,9 @@ public class ModItems {
     // 鸡蛋盒子
     public static final Item EGG_CARTON = registerItem(ModBlocks.EGG_CARTON, new Item.Settings());
 
+    // 木架子
+    public static final Item WOODEN_SHELF = registerItem(ModBlocks.WOODEN_SHELF);
+
     private static Item registerItem(Block block){
         return registerItem(block, new Item.Settings());
     }

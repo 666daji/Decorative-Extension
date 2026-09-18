@@ -23,5 +23,6 @@ public abstract class BlockEntityRendererFactoriesMixin {
         register(ModBlockEntityTypes.PICNIC_BASKET, PicnicBasketBlockEntityRenderer::new);
         register(ModBlockEntityTypes.HOOK, HookBlockEntityRenderer::new);
         register(ModBlockEntityTypes.EGG_CARTON, EggCartonBlockEntityRenderer::new);
+        register(ModBlockEntityTypes.SHELF, ShelfBlockEntityRenderer::new);
     }
 }

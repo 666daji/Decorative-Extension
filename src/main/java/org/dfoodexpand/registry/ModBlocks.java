@@ -1,6 +1,7 @@
 package org.dfoodexpand.registry;
 
 import net.minecraft.block.*;
+import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.sound.BlockSoundGroup;
@@ -89,6 +90,12 @@ public class ModBlocks {
     // 鸡蛋盒子
     public static final Block EGG_CARTON = register("egg_carton", new EggCartonBlock(AbstractBlock.Settings.create().nonOpaque()
             .sounds(BlockSoundGroup.WOOL).strength(1.0F, 1.0F).nonOpaque()));
+
+    // 木架子
+    public static final Block WOODEN_SHELF = register("wooden_shelf",
+            new ShelfBlock(AbstractBlock.Settings.create()
+                    .sounds(BlockSoundGroup.WOOD).strength(0.5F)
+                    .pistonBehavior(PistonBehavior.DESTROY)));
 
     private static Block register(String id, Block block) {
         return Registry.register(Registries.BLOCK, new Identifier(DFoodExpand.MOD_ID, id), block);

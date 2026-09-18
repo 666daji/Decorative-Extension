@@ -25,6 +25,11 @@ public class ModBlockEntityTypes {
     public static final BlockEntityType<EggCartonBlockEntity> EGG_CARTON = register("egg_carton", BlockEntityType.Builder.create(
             EggCartonBlockEntity::new, ModBlocks.EGG_CARTON));
 
+    public static final BlockEntityType<ShelfBlockEntity> SHELF = register("shelf", BlockEntityType.Builder.create(
+            ShelfBlockEntity::new,
+            ModBlocks.WOODEN_SHELF
+    ));
+
     private static <T extends BlockEntity> BlockEntityType<T> register(String id, BlockEntityType.Builder<T> builder) {
         return Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(ThreedFood.MOD_ID, id), builder.build(null));
     }
