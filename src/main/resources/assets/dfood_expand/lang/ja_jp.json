@@ -1,0 +1,38 @@
+{
+  "itemgroup.dfood_expand": "TWの装飾拡張",
+  "jade.modName.dfood_expand": "TWの装飾拡張",
+
+  "block.dfood_expand.iron_hanging_hook": "鉄の吊りフック",
+  "block.dfood_expand.copper_hanging_hook": "銅の吊りフック",
+  "block.dfood_expand.iron_rack_hanging_hook": "鉄ラック吊りフック",
+  "block.dfood_expand.copper_rack_hanging_hook": "銅ラック吊りフック",
+  "block.dfood_expand.picnic_basket": "ピクニックバスケット",
+  "block.dfood_expand.white_picnic_basket": "白のピクニックバスケット",
+  "block.dfood_expand.orange_picnic_basket": "橙のピクニックバスケット",
+  "block.dfood_expand.magenta_picnic_basket": "マゼンタのピクニックバスケット",
+  "block.dfood_expand.light_blue_picnic_basket": "淡青のピクニックバスケット",
+  "block.dfood_expand.yellow_picnic_basket": "黄のピクニックバスケット",
+  "block.dfood_expand.lime_picnic_basket": "黄緑のピクニックバスケット",
+  "block.dfood_expand.pink_picnic_basket": "桃のピクニックバスケット",
+  "block.dfood_expand.gray_picnic_basket": "灰のピクニックバスケット",
+  "block.dfood_expand.light_gray_picnic_basket": "薄灰のピクニックバスケット",
+  "block.dfood_expand.cyan_picnic_basket": "シアンのピクニックバスケット",
+  "block.dfood_expand.purple_picnic_basket": "紫のピクニックバスケット",
+  "block.dfood_expand.blue_picnic_basket": "青のピクニックバスケット",
+  "block.dfood_expand.brown_picnic_basket": "茶のピクニックバスケット",
+  "block.dfood_expand.green_picnic_basket": "緑のピクニックバスケット",
+  "block.dfood_expand.red_picnic_basket": "赤のピクニックバスケット",
+  "block.dfood_expand.black_picnic_basket": "黒のピクニックバスケット",
+
+  "block.dfood_expand.hook": "フック",
+
+  "config.jade.plugin_dfood_expand": "TWの装飾拡張",
+  "config.jade.plugin_dfood_expand.picnic_basket": "ピクニックバスケット操作ヒント",
+  "jade.dfood_expand.basket.open": "左クリックでピクニックバスケットを開く",
+  "jade.dfood_expand.basket.remove_carpet": "スニークしながら左クリックで染色されたカーペットを取り外す",
+  "jade.dfood_expand.basket.add_carpet": "染色されたカーペットで覆うことができる",
+
+  "modmenu.nameTranslation.tw-decorative-extension": "TWの装飾拡張",
+  "modmenu.descriptionTranslation.tw-decorative-extension": "装飾食品に基づいた装飾Mod、純粋な装飾ではありません！",
+  "modmenu.summaryTranslation.tw-decorative-extension": "装飾食品に基づいた装飾Mod、純粋な装飾ではありません！"
+}

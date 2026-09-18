@@ -1,58 +1,62 @@
 package org.dfoodexpand.registry;
 
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 import org.dfoodexpand.DFoodExpand;
 
 public class ModItemGroups {
-    public static void RegistryModItemGroups(){
-        Registry.register(
-                Registries.ITEM_GROUP,
-                new Identifier(DFoodExpand.MOD_ID, "dfood_expand_group"),
-                ItemGroup.create(ItemGroup.Row.TOP, -1)
-                        .displayName(Text.translatable("itemgroup.dfood_expand"))
-                        .icon(() -> new ItemStack(Items.BREAD))
-                        .entries(((displayContext, entries) -> {
-                            entries.add(ModItems.IRON_HANGING_HOOK);
-                            entries.add(ModItems.COPPER_HANGING_HOOK);
-                            entries.add(ModItems.IRON_RACK_HANGING_HOOK);
-                            entries.add(ModItems.COPPER_RACK_HANGING_HOOK);
-                            entries.add(ModItems.PICNIC_BASKET);
-                            entries.add(ModItems.WHITE_PICNIC_BASKET);
-                            entries.add(ModItems.ORANGE_PICNIC_BASKET);
-                            entries.add(ModItems.MAGENTA_PICNIC_BASKET);
-                            entries.add(ModItems.LIGHT_BLUE_PICNIC_BASKET);
-                            entries.add(ModItems.YELLOW_PICNIC_BASKET);
-                            entries.add(ModItems.LIME_PICNIC_BASKET);
-                            entries.add(ModItems.PINK_PICNIC_BASKET);
-                            entries.add(ModItems.GRAY_PICNIC_BASKET);
-                            entries.add(ModItems.LIGHT_GRAY_PICNIC_BASKET);
-                            entries.add(ModItems.CYAN_PICNIC_BASKET);
-                            entries.add(ModItems.PURPLE_PICNIC_BASKET);
-                            entries.add(ModItems.BLUE_PICNIC_BASKET);
-                            entries.add(ModItems.BROWN_PICNIC_BASKET);
-                            entries.add(ModItems.GREEN_PICNIC_BASKET);
-                            entries.add(ModItems.RED_PICNIC_BASKET);
-                            entries.add(ModItems.BLACK_PICNIC_BASKET);
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, DFoodExpand.MOD_ID);
 
-                            entries.add(ModItems.BIRCH_CHAIR);
-                            entries.add(ModItems.JUNGLE_CHAIR);
-                            entries.add(ModItems.ACACIA_CHAIR);
-                            entries.add(ModItems.OAK_CHAIR);
-                            entries.add(ModItems.DARK_OAK_CHAIR);
-                            entries.add(ModItems.CHERRY_CHAIR);
-                            entries.add(ModItems.SPRUCE_CHAIR);
-                            entries.add(ModItems.BAMBOO_CHAIR);
+    public static final RegistryObject<CreativeModeTab> DFOOD_EXPAND_GROUP =
+            CREATIVE_MODE_TABS.register("dfood_expand_group",
+                    () -> CreativeModeTab.builder()
+                            .title(Component.translatable("itemgroup.dfood_expand"))
+                            .icon(() -> new ItemStack(Items.BREAD))
+                            .displayItems((parameters, output) -> {
+                                output.accept(ModItems.IRON_HANGING_HOOK.get());
+                                output.accept(ModItems.COPPER_HANGING_HOOK.get());
+                                output.accept(ModItems.IRON_RACK_HANGING_HOOK.get());
+                                output.accept(ModItems.COPPER_RACK_HANGING_HOOK.get());
 
-                            entries.add(ModItems.HOOK);
-                            entries.add(ModItems.EGG_CARTON);
-                        }))
-                        .build()
-        );
+                                output.accept(ModItems.PICNIC_BASKET.get());
+                                output.accept(ModItems.WHITE_PICNIC_BASKET.get());
+                                output.accept(ModItems.ORANGE_PICNIC_BASKET.get());
+                                output.accept(ModItems.MAGENTA_PICNIC_BASKET.get());
+                                output.accept(ModItems.LIGHT_BLUE_PICNIC_BASKET.get());
+                                output.accept(ModItems.YELLOW_PICNIC_BASKET.get());
+                                output.accept(ModItems.LIME_PICNIC_BASKET.get());
+                                output.accept(ModItems.PINK_PICNIC_BASKET.get());
+                                output.accept(ModItems.GRAY_PICNIC_BASKET.get());
+                                output.accept(ModItems.LIGHT_GRAY_PICNIC_BASKET.get());
+                                output.accept(ModItems.CYAN_PICNIC_BASKET.get());
+                                output.accept(ModItems.PURPLE_PICNIC_BASKET.get());
+                                output.accept(ModItems.BLUE_PICNIC_BASKET.get());
+                                output.accept(ModItems.BROWN_PICNIC_BASKET.get());
+                                output.accept(ModItems.GREEN_PICNIC_BASKET.get());
+                                output.accept(ModItems.RED_PICNIC_BASKET.get());
+                                output.accept(ModItems.BLACK_PICNIC_BASKET.get());
+
+                                output.accept(ModItems.BIRCH_CHAIR.get());
+                                output.accept(ModItems.JUNGLE_CHAIR.get());
+                                output.accept(ModItems.ACACIA_CHAIR.get());
+                                output.accept(ModItems.OAK_CHAIR.get());
+                                output.accept(ModItems.DARK_OAK_CHAIR.get());
+                                output.accept(ModItems.CHERRY_CHAIR.get());
+                                output.accept(ModItems.SPRUCE_CHAIR.get());
+                                output.accept(ModItems.BAMBOO_CHAIR.get());
+
+                                output.accept(ModItems.HOOK.get());
+                            })
+                            .build());
+
+    public static void registerAll(IEventBus modEventBus) {
+        CREATIVE_MODE_TABS.register(modEventBus);
     }
 }

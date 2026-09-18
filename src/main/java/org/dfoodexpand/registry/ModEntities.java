@@ -1,26 +1,27 @@
 package org.dfoodexpand.registry;
 
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityDimensions;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.SpawnGroup;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 import org.dfoodexpand.DFoodExpand;
 import org.dfoodexpand.entity.ChairEntity;
 
 public class ModEntities {
-    public static final EntityType<ChairEntity> CHAIR = register("chair", FabricEntityTypeBuilder.<ChairEntity>create(SpawnGroup.MISC, (ChairEntity::new))
-            .dimensions(EntityDimensions.fixed(0.0f, 0.0f))
-            .trackRangeBlocks(10)
-            .trackedUpdateRate(1)
-            .build());
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, DFoodExpand.MOD_ID);
 
-    private static <T extends Entity> EntityType<T> register(String id, EntityType<T> type) {
-        return Registry.register(Registries.ENTITY_TYPE, new Identifier(DFoodExpand.MOD_ID, id), type);
+    public static final RegistryObject<EntityType<ChairEntity>> CHAIR =
+            ENTITY_TYPES.register("chair",
+                    () -> EntityType.Builder.<ChairEntity>of(ChairEntity::new, MobCategory.MISC)
+                            .sized(0.0F, 0.0F)
+                            .setTrackingRange(10)
+                            .setUpdateInterval(1)
+                            .build(DFoodExpand.MOD_ID + ":chair"));
+
+    public static void registerAll(IEventBus modEventBus) {
+        ENTITY_TYPES.register(modEventBus);
     }
-
-    public static void registerAll() {}
 }

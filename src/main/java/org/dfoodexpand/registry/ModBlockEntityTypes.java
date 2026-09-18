@@ -1,33 +1,42 @@
 package org.dfoodexpand.registry;
 
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
-import org.dfood.ThreedFood;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import org.dfoodexpand.DFoodExpand;
 import org.dfoodexpand.block.PicnicBasketBlock;
 import org.dfoodexpand.block.entity.*;
 
 public class ModBlockEntityTypes {
-    public static final BlockEntityType<HangingHookBlockEntity> HANGING_HOOK = register("hanging_hook", BlockEntityType.Builder.create(
-            HangingHookBlockEntity::new, ModBlocks.IRON_HANGING_HOOK, ModBlocks.COPPER_HANGING_HOOK,
-            ModBlocks.IRON_RACK_HANGING_HOOK, ModBlocks.COPPER_RACK_HANGING_HOOK
-    ));
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, DFoodExpand.MOD_ID);
 
-    public static final BlockEntityType<PicnicBasketBlockEntity> PICNIC_BASKET = register("picnic_basket", BlockEntityType.Builder.create(
-            PicnicBasketBlockEntity::new, PicnicBasketBlock.getAll()
-    ));
+    public static final RegistryObject<BlockEntityType<HangingHookBlockEntity>> HANGING_HOOK =
+            BLOCK_ENTITY_TYPES.register("hanging_hook",
+                    () -> BlockEntityType.Builder.of(
+                            HangingHookBlockEntity::new,
+                            ModBlocks.IRON_HANGING_HOOK.get(),
+                            ModBlocks.COPPER_HANGING_HOOK.get(),
+                            ModBlocks.IRON_RACK_HANGING_HOOK.get(),
+                            ModBlocks.COPPER_RACK_HANGING_HOOK.get()
+                    ).build(null));
 
-    public static final BlockEntityType<HookBlockEntity> HOOK = register("hook", BlockEntityType.Builder.create(
-            HookBlockEntity::new, ModBlocks.HOOK));
+    public static final RegistryObject<BlockEntityType<PicnicBasketBlockEntity>> PICNIC_BASKET =
+            BLOCK_ENTITY_TYPES.register("picnic_basket",
+                    () -> BlockEntityType.Builder.of(
+                            PicnicBasketBlockEntity::new,
+                            PicnicBasketBlock.getAll()
+                    ).build(null));
+    public static final RegistryObject<BlockEntityType<HookBlockEntity>> HOOK =
+            BLOCK_ENTITY_TYPES.register("hook",
+                    () -> BlockEntityType.Builder.of(
+                            HookBlockEntity::new,
+                            ModBlocks.HOOK.get()
+                    ).build(null));;
 
-    public static final BlockEntityType<EggCartonBlockEntity> EGG_CARTON = register("egg_carton", BlockEntityType.Builder.create(
-            EggCartonBlockEntity::new, ModBlocks.EGG_CARTON));
-
-    private static <T extends BlockEntity> BlockEntityType<T> register(String id, BlockEntityType.Builder<T> builder) {
-        return Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(ThreedFood.MOD_ID, id), builder.build(null));
+    public static void registerAll(IEventBus modEventBus) {
+        BLOCK_ENTITY_TYPES.register(modEventBus);
     }
-
-    public static void registerAll() {}
 }

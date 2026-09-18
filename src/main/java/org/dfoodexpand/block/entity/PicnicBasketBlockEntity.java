@@ -1,44 +1,39 @@
 package org.dfoodexpand.block.entity;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.inventory.Inventories;
-import net.minecraft.inventory.Inventory;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.listener.ClientPlayPacketListener;
-import net.minecraft.network.packet.Packet;
-import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
-import net.minecraft.util.collection.DefaultedList;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import org.dfoodexpand.registry.ModBlockEntityTypes;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class PicnicBasketBlockEntity extends BlockEntity implements Inventory {
+public class PicnicBasketBlockEntity extends BlockEntity implements Container {
     public static final Map<Item, Integer> CAN_PLACE_COUNT = new HashMap<>();
 
-    protected final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(1, ItemStack.EMPTY);
+    protected final NonNullList<ItemStack> inventory = NonNullList.withSize(1, ItemStack.EMPTY);
 
     public PicnicBasketBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntityTypes.PICNIC_BASKET, pos, state);
+        super(ModBlockEntityTypes.PICNIC_BASKET.get(), pos, state);
     }
 
     public static int getCanPlaceCount(Item item) {
-        if (CAN_PLACE_COUNT.containsKey(item)) {
-            return CAN_PLACE_COUNT.get(item);
-        }
-
-        return 0;
+        return CAN_PLACE_COUNT.getOrDefault(item, 0);
     }
 
     @Override
-    public int size() {
+    public int getContainerSize() {
         return 1;
     }
 
@@ -48,78 +43,75 @@ public class PicnicBasketBlockEntity extends BlockEntity implements Inventory {
     }
 
     @Override
-    public ItemStack getStack(int slot) {
-        if (slot == 0) return inventory.get(0);
-        return ItemStack.EMPTY;
+    public ItemStack getItem(int slot) {
+        return slot == 0 ? inventory.get(0) : ItemStack.EMPTY;
     }
 
     @Override
-    public ItemStack removeStack(int slot, int amount) {
-        ItemStack result = Inventories.splitStack(this.inventory, slot, amount);
-        if (!result.isEmpty()) {
-            markDirty();
-        }
+    public ItemStack removeItem(int slot, int amount) {
+        if (slot != 0) return ItemStack.EMPTY;
+        ItemStack result = ContainerHelper.removeItem(this.inventory, slot, amount);
+        if (!result.isEmpty()) this.setChanged();
         return result;
     }
 
     @Override
-    public ItemStack removeStack(int slot) {
-        ItemStack result = Inventories.removeStack(this.inventory, slot);
-        if (!result.isEmpty()) {
-            markDirty();
-        }
+    public ItemStack removeItemNoUpdate(int slot) {
+        if (slot != 0) return ItemStack.EMPTY;
+        ItemStack result = ContainerHelper.takeItem(this.inventory, slot);
+        if (!result.isEmpty()) this.setChanged();
         return result;
     }
 
     @Override
-    public void setStack(int slot, ItemStack stack) {
+    public void setItem(int slot, ItemStack stack) {
         if (slot == 0) {
             inventory.set(0, stack);
-            markDirty();
+            this.setChanged();
         }
     }
 
     @Override
-    public boolean canPlayerUse(PlayerEntity player) {
-        BlockPos pos = this.pos;
-        return player.squaredDistanceTo(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0; // 距离 ≤ 8
+    public boolean stillValid(Player player) {
+        BlockPos pos = this.worldPosition;
+        return player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0;
     }
 
     @Override
-    public void clear() {
+    public void clearContent() {
         inventory.set(0, ItemStack.EMPTY);
-        markDirty();
+        this.setChanged();
     }
 
     @Override
-    public void readNbt(NbtCompound nbt) {
-        super.readNbt(nbt);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         inventory.clear();
-        Inventories.readNbt(nbt, inventory);
+        ContainerHelper.loadAllItems(tag, inventory);
     }
 
     @Override
-    protected void writeNbt(NbtCompound nbt) {
-        super.writeNbt(nbt);
-        Inventories.writeNbt(nbt, inventory);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ContainerHelper.saveAllItems(tag, inventory);
     }
 
     @Override
-    public void markDirty() {
-        super.markDirty();
-        if (world != null) {
-            world.updateListeners(this.pos, this.getCachedState(), this.getCachedState(), 3);
+    public void setChanged() {
+        super.setChanged();
+        if (level != null) {
+            level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
         }
     }
 
     @Override
-    public NbtCompound toInitialChunkDataNbt() {
-        return createNbt();
+    public CompoundTag getUpdateTag() {
+        return this.saveWithoutMetadata();
     }
 
     @Override
-    public @Nullable Packet<ClientPlayPacketListener> toUpdatePacket() {
-        return BlockEntityUpdateS2CPacket.create(this);
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     static {

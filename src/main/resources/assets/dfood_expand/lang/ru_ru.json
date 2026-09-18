@@ -1,0 +1,38 @@
+{
+  "itemgroup.dfood_expand": "Декоративное расширение TW",
+  "jade.modName.dfood_expand": "Декоративное расширение TW",
+
+  "block.dfood_expand.iron_hanging_hook": "Железный подвесной крюк",
+  "block.dfood_expand.copper_hanging_hook": "Медный подвесной крюк",
+  "block.dfood_expand.iron_rack_hanging_hook": "Железный стеллажный крюк",
+  "block.dfood_expand.copper_rack_hanging_hook": "Медный стеллажный крюк",
+  "block.dfood_expand.picnic_basket": "Корзина для пикника",
+  "block.dfood_expand.white_picnic_basket": "Белая корзина для пикника",
+  "block.dfood_expand.orange_picnic_basket": "Оранжевая корзина для пикника",
+  "block.dfood_expand.magenta_picnic_basket": "Пурпурная корзина для пикника",
+  "block.dfood_expand.light_blue_picnic_basket": "Светло-голубая корзина для пикника",
+  "block.dfood_expand.yellow_picnic_basket": "Жёлтая корзина для пикника",
+  "block.dfood_expand.lime_picnic_basket": "Лаймовая корзина для пикника",
+  "block.dfood_expand.pink_picnic_basket": "Розовая корзина для пикника",
+  "block.dfood_expand.gray_picnic_basket": "Серая корзина для пикника",
+  "block.dfood_expand.light_gray_picnic_basket": "Светло-серая корзина для пикника",
+  "block.dfood_expand.cyan_picnic_basket": "Бирюзовая корзина для пикника",
+  "block.dfood_expand.purple_picnic_basket": "Фиолетовая корзина для пикника",
+  "block.dfood_expand.blue_picnic_basket": "Синяя корзина для пикника",
+  "block.dfood_expand.brown_picnic_basket": "Коричневая корзина для пикника",
+  "block.dfood_expand.green_picnic_basket": "Зелёная корзина для пикника",
+  "block.dfood_expand.red_picnic_basket": "Красная корзина для пикника",
+  "block.dfood_expand.black_picnic_basket": "Чёрная корзина для пикника",
+
+  "block.dfood_expand.hook": "Крюк",
+
+  "config.jade.plugin_dfood_expand": "Декоративное расширение TW",
+  "config.jade.plugin_dfood_expand.picnic_basket": "Подсказки по использованию корзины для пикника",
+  "jade.dfood_expand.basket.open": "Нажмите левой кнопкой мыши, чтобы открыть корзину для пикника",
+  "jade.dfood_expand.basket.remove_carpet": "Крадитесь и нажмите левой кнопкой мыши, чтобы убрать окрашенный ковёр",
+  "jade.dfood_expand.basket.add_carpet": "Можно накрыть окрашенным ковром",
+
+  "modmenu.nameTranslation.tw-decorative-extension": "Декоративное расширение TW",
+  "modmenu.descriptionTranslation.tw-decorative-extension": "Декоративный мод, основанный на декоративной еде, а не просто декорация!",
+  "modmenu.summaryTranslation.tw-decorative-extension": "Декоративный мод, основанный на декоративной еде, а не просто декорация!"
+}

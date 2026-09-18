@@ -2,10 +2,13 @@
   "required": true,
   "minVersion": "0.8",
   "package": "org.dfoodexpand.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "dfood_expand.refmap.json",
   "mixins": [
-    "ChickenEntityMixin",
-    "FlowerPotBlockAccessor"
+    "ChickenMixin",
+    "ServerPlayerInteractionManagerMixin"
+  ],
+  "client": [
   ],
   "injectors": {
     "defaultRequire": 1

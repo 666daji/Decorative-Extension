@@ -1,28 +1,28 @@
 package org.dfoodexpand.block.entity;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.inventory.Inventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.listener.ClientPlayPacketListener;
-import net.minecraft.network.packet.Packet;
-import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import org.dfoodexpand.registry.ModBlockEntityTypes;
 import org.jetbrains.annotations.Nullable;
 
-public class HookBlockEntity extends BlockEntity implements Inventory {
+public class HookBlockEntity extends BlockEntity implements Container {
     private ItemStack stack = ItemStack.EMPTY;
 
     public HookBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntityTypes.HOOK, pos, state);
+        super(ModBlockEntityTypes.HOOK.get(), pos, state);
     }
 
     @Override
-    public int size() {
-        return 1; // 只有一个槽位
+    public int getContainerSize() {
+        return 1;
     }
 
     @Override
@@ -31,81 +31,84 @@ public class HookBlockEntity extends BlockEntity implements Inventory {
     }
 
     @Override
-    public ItemStack getStack(int slot) {
+    public ItemStack getItem(int slot) {
         return slot == 0 ? stack : ItemStack.EMPTY;
     }
 
     @Override
-    public ItemStack removeStack(int slot, int amount) {
+    public ItemStack removeItem(int slot, int amount) {
         if (slot == 0 && !stack.isEmpty()) {
             ItemStack removed = stack.split(amount);
-            if (stack.isEmpty()) markDirty();
+            if (stack.isEmpty()) this.setChanged();
             return removed;
         }
         return ItemStack.EMPTY;
     }
 
     @Override
-    public ItemStack removeStack(int slot) {
+    public ItemStack removeItemNoUpdate(int slot) {
         if (slot == 0) {
             ItemStack old = stack;
             stack = ItemStack.EMPTY;
-            markDirty();
+            this.setChanged();
             return old;
         }
         return ItemStack.EMPTY;
     }
 
     @Override
-    public void setStack(int slot, ItemStack stack) {
+    public void setItem(int slot, ItemStack itemStack) {
         if (slot == 0) {
-            this.stack = stack;
+            this.stack = itemStack;
             if (stack.getCount() > 1) this.stack.setCount(1); // 强制只存一个
-            markDirty();
+            this.setChanged();
         }
     }
 
     @Override
-    public boolean canPlayerUse(PlayerEntity player) {
-        return player.squaredDistanceTo(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0;
+    public boolean stillValid(Player player) {
+        return player.distanceToSqr(getBlockPos().getX() + 0.5, getBlockPos().getY() + 0.5, getBlockPos().getZ() + 0.5) <= 64.0;
     }
 
     @Override
-    public void clear() {
+    public void clearContent() {
         stack = ItemStack.EMPTY;
-        markDirty();
+        this.setChanged();
     }
 
     @Override
-    public void readNbt(NbtCompound nbt) {
-        super.readNbt(nbt);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         stack = ItemStack.EMPTY;
-        stack = nbt.contains("Item") ? ItemStack.fromNbt(nbt.getCompound("Item")) : ItemStack.EMPTY;
+        if (tag.contains("Item")) {
+            stack = ItemStack.of(tag.getCompound("Item"));
+        }
     }
 
     @Override
-    protected void writeNbt(NbtCompound nbt) {
-        super.writeNbt(nbt);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         if (!stack.isEmpty()) {
-            nbt.put("Item", stack.writeNbt(new NbtCompound()));
+            tag.put("Item", stack.save(new CompoundTag()));
         }
     }
 
     @Override
-    public void markDirty() {
-        super.markDirty();
-        if (world != null) {
-            world.updateListeners(this.pos, this.getCachedState(), this.getCachedState(), 3);
+    public void setChanged() {
+        super.setChanged();
+        if (level != null) {
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
         }
     }
 
     @Override
-    public NbtCompound toInitialChunkDataNbt() {
-        return createNbt();
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
+    @Nullable
     @Override
-    public @Nullable Packet<ClientPlayPacketListener> toUpdatePacket() {
-        return BlockEntityUpdateS2CPacket.create(this);
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 }

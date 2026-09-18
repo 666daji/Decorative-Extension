@@ -1,0 +1,8 @@
+{
+  "parent": "dfood_expand:block/picnic_basket",
+  "textures": {
+    "basket": "dfood_expand:block/brown_picnic_basket",
+    "bu": "dfood_expand:block/brown_picnic_basket_bu"
+  },
+  "render_type": "cutout"
+}

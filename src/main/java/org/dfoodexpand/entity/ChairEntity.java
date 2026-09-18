@@ -1,55 +1,59 @@
 package org.dfoodexpand.entity;
 
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import org.dfoodexpand.registry.ModEntities;
 
 public class ChairEntity extends Entity {
-    public ChairEntity(EntityType<? extends ChairEntity> type, World world) {
+
+    public ChairEntity(EntityType<? extends ChairEntity> type, Level world) {
         super(type, world);
-        this.noClip = true;
+        this.noPhysics = true;
         this.setInvulnerable(true);
         this.setInvisible(true);
     }
 
-    public ChairEntity(World world, BlockPos pos) {
-        this(ModEntities.CHAIR, world);
-        setPosition(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5); // 方块中心偏上
+    public ChairEntity(Level world, BlockPos pos) {
+        this(ModEntities.CHAIR.get(), world);
+        this.setPos(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5); // 方块中心偏上
     }
 
     @Override
-    protected void initDataTracker() {}
+    protected void defineSynchedData() {
+    }
 
     @Override
-    protected void readCustomDataFromNbt(NbtCompound nbt) {}
+    protected void readAdditionalSaveData(CompoundTag tag) {
+    }
 
     @Override
-    protected void writeCustomDataToNbt(NbtCompound nbt) {}
+    protected void addAdditionalSaveData(CompoundTag tag) {
+    }
 
     @Override
-    public ActionResult interact(PlayerEntity player, Hand hand) {
-        if (player.shouldCancelInteraction()) return ActionResult.PASS;
-        if (this.hasPassengers()) return ActionResult.PASS;
-        if (!this.getWorld().isClient) {
+    public InteractionResult interact(Player player, InteractionHand hand) {
+        if (player.isSecondaryUseActive()) return InteractionResult.PASS; // 对应 shouldCancelInteraction
+        if (this.isVehicle()) return InteractionResult.PASS;
+        if (!this.level().isClientSide) {
             player.startRiding(this);
-            return ActionResult.CONSUME;
+            return InteractionResult.CONSUME;
         }
-        return ActionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     @Override
     public void tick() {
         super.tick();
         // 如果椅子没有乘客，自动移除（例如玩家下车后）
-        if (!this.getWorld().isClient && !this.hasPassengers()) {
+        if (!this.level().isClientSide && !this.isVehicle()) {
             this.discard();
         }
     }
@@ -58,20 +62,20 @@ public class ChairEntity extends Entity {
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
         // 乘客下车后，如果还有乘客就不移除，否则在 tick 中移除
-        if (!this.getWorld().isClient && !this.hasPassengers()) {
+        if (!this.level().isClientSide && !this.isVehicle()) {
             this.discard();
         }
     }
 
     @Override
-    public double getMountedHeightOffset() {
-        return -0.3;
+    public double getPassengersRidingOffset() {
+        return -0.3; // 原 getMountedHeightOffset
     }
 
     @Override
-    public Vec3d updatePassengerForDismount(LivingEntity passenger) {
+    public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
         // 下车时让乘客回到椅子方块的位置
-        BlockPos pos = this.getBlockPos();
-        return new Vec3d(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5);
+        BlockPos pos = this.blockPosition();
+        return new Vec3(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5);
     }
 }
