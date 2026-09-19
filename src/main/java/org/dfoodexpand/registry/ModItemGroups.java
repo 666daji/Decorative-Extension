@@ -51,6 +51,7 @@ public class ModItemGroups {
 
                             entries.add(ModItems.HOOK);
                             entries.add(ModItems.EGG_CARTON);
+                            entries.add(ModItems.WOODEN_SHELF);
                         }))
                         .build()
         );

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dfood_expand:block/wooden_shelf",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "dfood_expand:block/wooden_shelf",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "dfood_expand:block/wooden_shelf"
+    },
+    "facing=west": {
+      "model": "dfood_expand:block/wooden_shelf",
+      "y": 180
+    }
+  }
+}
