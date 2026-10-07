@@ -6,4 +6,4 @@ Some blocks and entities for decoration. And additional small features.
 dependent mod:TW`s Decorative Food
 
 If you have any questions or suggestions for improvement,
-You can click [here](https://github.com/666daji/Decoration-Extension/issues) to give us feedback.
+You can click [here](https://github.com/Tenacious-Wonder/Decoration-Extension/issues) to give us feedback.
