@@ -8,11 +8,10 @@ import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.block.BlockRenderManager;
 import net.minecraft.client.render.block.entity.BlockEntityRenderer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
+import net.minecraft.client.render.model.BakedModel;
 import net.minecraft.client.render.model.BakedModelManager;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
@@ -20,14 +19,26 @@ import org.dfood.util.DFoodUtils;
 import org.dfoodexpand.DFoodExpand;
 import org.dfoodexpand.block.EggCartonBlock;
 import org.dfoodexpand.block.entity.EggCartonBlockEntity;
+import org.dfoodexpand.client.config.ClientConfigs;
+import org.dfoodexpand.client.config.EggCartonRenderConfig.DirectionOffsets;
+import org.dfoodexpand.client.config.EggCartonRenderConfig.Placement;
+import org.dfoodexpand.client.config.EggCartonRenderConfig.SlotOffsets;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.Optional;
+import java.util.Set;
 
+/**
+ * 鸡蛋盒内容的客户端绘制。
+ * <p>
+ * 盒子打开时逐格绘制盒中物品。每个物品的落点由摆放参数决定：先按容器朝向把盒内的 4×4
+ * 网格换算到世界坐标，再叠加该物品的整体偏移与所属槽位组的局部偏移。各物品的摆放参数见
+ * {@link org.dfoodexpand.client.config.EggCartonRenderConfig}。
+ * </p>
+ */
 public class EggCartonBlockEntityRenderer implements BlockEntityRenderer<EggCartonBlockEntity> {
-    private static final Map<Item, EggCartonItemRenderConfig> CONFIG_MAP = new HashMap<>();
-
-    public static final Identifier TURTLE_EGG_MODEL = new Identifier(DFoodExpand.MOD_ID, "block/" + Items.TURTLE_EGG);
+    /** 渲染逐帧执行，用它保证同一个缺失模型只告警一次。 */
+    private static final Set<Identifier> WARNED_MISSING_MODELS = new HashSet<>();
 
     private final BlockRenderManager blockRenderer;
     private final BakedModelManager modelManager;
@@ -35,11 +46,6 @@ public class EggCartonBlockEntityRenderer implements BlockEntityRenderer<EggCart
     public EggCartonBlockEntityRenderer(BlockEntityRendererFactory.Context context) {
         this.blockRenderer = context.getRenderManager();
         this.modelManager = context.getRenderManager().getModels().getModelManager();
-    }
-
-    public static EggCartonItemRenderConfig getConfig(Item item) {
-//        return EggCartonItemRenderConfig.buildDebugConfig();
-        return CONFIG_MAP.getOrDefault(item, EggCartonItemRenderConfig.DEFAULT);
     }
 
     @Override
@@ -66,36 +72,21 @@ public class EggCartonBlockEntityRenderer implements BlockEntityRenderer<EggCart
             ItemStack stack = entity.getStack(i);
             if (stack.isEmpty()) continue;
 
-            // 获取该物品的渲染配置
-            EggCartonItemRenderConfig config = getConfig(stack.getItem());
-            int grid = config.grid;
-            float scale = config.scale;
-            float heightOffset = config.heightOffset;
+            Placement config = ClientConfigs.eggCartonRender().renderFor(stack.getItem());
+            int grid = config.grid();
+            float scale = config.scale();
+            float heightOffset = config.heightOffset();
 
             // 全局偏移
-            float globalX, globalZ;
-            globalZ = switch (facing) {
-                case NORTH -> {
-                    globalX = config.northOffsetX;
-                    yield config.northOffsetZ;
-                }
-                case SOUTH -> {
-                    globalX = config.southOffsetX;
-                    yield config.southOffsetZ;
-                }
-                case WEST -> {
-                    globalX = config.westOffsetX;
-                    yield config.westOffsetZ;
-                }
-                case EAST -> {
-                    globalX = config.eastOffsetX;
-                    yield config.eastOffsetZ;
-                }
-                default -> {
-                    globalX = 0;
-                    yield 0;
-                }
+            DirectionOffsets offsets = switch (facing) {
+                case NORTH -> config.north();
+                case SOUTH -> config.south();
+                case WEST -> config.west();
+                case EAST -> config.east();
+                default -> new DirectionOffsets(0, 0);
             };
+            float globalX = offsets.x();
+            float globalZ = offsets.z();
 
             // 基础网格坐标
             int gx, gz;
@@ -119,16 +110,11 @@ public class EggCartonBlockEntityRenderer implements BlockEntityRenderer<EggCart
                 default: continue;
             }
 
-            // 获取组偏移
-            float du, dv, gap;
-            switch (i % 4) {
-                case 0: du = config.group0U; dv = config.group0V; gap = config.group0Gap; break;
-                case 1: du = config.group1U; dv = config.group1V; gap = config.group1Gap; break;
-                case 2: du = config.group2U; dv = config.group2V; gap = config.group2Gap; break;
-                case 3: du = config.group3U; dv = config.group3V; gap = config.group3Gap; break;
-                default: du = 0; dv = 0; gap = 0;
-            }
-            float gapSign = (i < 4) ? gap * 0.5f : -gap * 0.5f;
+            // 槽位组的局部偏移，间距用于拉开前后两排
+            SlotOffsets group = config.group(i);
+            float du = group.u();
+            float dv = group.v();
+            float gapSign = (i < 4) ? group.gap() * 0.5f : -group.gap() * 0.5f;
 
             // 计算世界偏移
             float dx = globalX + du * ux + (dv + gapSign) * vx;
@@ -143,111 +129,31 @@ public class EggCartonBlockEntityRenderer implements BlockEntityRenderer<EggCart
             matrices.scale(scale, scale, scale);
 
             BlockState renderState = DFoodUtils.getBlockStateFromItem(stack.getItem());
-            if (renderState != null && !stack.isOf(Items.TURTLE_EGG)) {
+            if (renderState != null) {
                 RenderLayer renderLayer = RenderLayers.getBlockLayer(renderState);
-                blockRenderer.renderBlock(renderState, entity.getPos(), entity.getWorld(),
-                        matrices, vertexConsumers.getBuffer(renderLayer), false, Random.create());
-            } else if (renderState != null && stack.isOf(Items.TURTLE_EGG)) {
-                // 海龟蛋需要特殊处理
-                RenderLayer renderLayer = RenderLayers.getBlockLayer(renderState);
-                blockRenderer.getModelRenderer().render(entity.getWorld(), modelManager.getModel(TURTLE_EGG_MODEL),
-                        renderState, entity.getPos(), matrices, vertexConsumers.getBuffer(renderLayer),
-                        false, Random.create(), renderState.getRenderingSeed(entity.getPos()), OverlayTexture.DEFAULT_UV);
+                Optional<Identifier> customModel = config.customModel();
+
+                if (customModel.isPresent()) {
+                    // 专用模型：不按方块的一格摆放，改用完整模型渲染
+                    BakedModel model = modelManager.getModel(customModel.get());
+                    if (model == null) {
+                        // 专用模型只通过 ModModelLoader 预载获得，不随资源包自动烘焙；预载失败时它不在模型表内，
+                        // 若继续交给渲染器会直接抛异常
+                        if (WARNED_MISSING_MODELS.add(customModel.get())) {
+                            DFoodExpand.LOGGER.warn("鸡蛋盒的专用模型 {} 未加载，已跳过绘制", customModel.get());
+                        }
+                    } else {
+                        blockRenderer.getModelRenderer().render(entity.getWorld(), model,
+                                renderState, entity.getPos(), matrices, vertexConsumers.getBuffer(renderLayer),
+                                false, Random.create(), renderState.getRenderingSeed(entity.getPos()), OverlayTexture.DEFAULT_UV);
+                    }
+                } else {
+                    blockRenderer.renderBlock(renderState, entity.getPos(), entity.getWorld(),
+                            matrices, vertexConsumers.getBuffer(renderLayer), false, Random.create());
+                }
             }
 
             matrices.pop();
         }
-    }
-
-    /**
-     * 物品渲染偏移配置。
-     *
-     * @param northOffsetX 各朝向全局偏移（世界坐标）
-     * @param group0U      局部偏移（U 长边，V 短边）
-     */
-    public record EggCartonItemRenderConfig(
-            int grid, float scale, float heightOffset, float northOffsetX,
-            float northOffsetZ, float southOffsetX, float southOffsetZ,
-            float westOffsetX, float westOffsetZ, float eastOffsetX, float eastOffsetZ,
-            float group0U, float group0V, float group0Gap, float group1U, float group1V,
-            float group1Gap, float group2U, float group2V, float group2Gap,
-            float group3U, float group3V, float group3Gap) {
-
-        // 默认配置
-        public static final EggCartonItemRenderConfig DEFAULT = new EggCartonItemRenderConfig(
-                4, 1.0f, 0.02f,
-                -0.53f, -0.48f,
-                -0.5f, -0.5f,
-                -0.5f, -0.47f,
-                -0.52f, -0.5f,
-                0.02f, 0.01f, 0.025f,
-                0.025f, 0.01f, 0.025f,
-                0.0f, 0.01f, 0.025f,
-                0.0f, 0.01f, 0.025f
-        );
-
-        public static int DEBUG_GRID = 4;
-        public static float DEBUG_SCALE = 1.0f;
-        public static float DEBUG_HEIGHT_OFFSET = 0.02f;
-
-        // 各朝向全局偏移
-        public static float DEBUG_NORTH_OFFSET_X = -0.5f;
-        public static float DEBUG_NORTH_OFFSET_Z = -0.5f;
-        public static float DEBUG_SOUTH_OFFSET_X = -0.48f;
-        public static float DEBUG_SOUTH_OFFSET_Z = -0.52f;
-        public static float DEBUG_WEST_OFFSET_X = -0.47f;
-        public static float DEBUG_WEST_OFFSET_Z = -0.5f;
-        public static float DEBUG_EAST_OFFSET_X = -0.5f;
-        public static float DEBUG_EAST_OFFSET_Z = -0.52f;
-
-        // 组偏移
-        public static float DEBUG_GROUP0_U = 0.02f;
-        public static float DEBUG_GROUP0_V = 0.01f;
-        public static float DEBUG_GROUP0_GAP = 0.025f;
-
-        public static float DEBUG_GROUP1_U = 0.025f;
-        public static float DEBUG_GROUP1_V = 0.01f;
-        public static float DEBUG_GROUP1_GAP = 0.025f;
-
-        public static float DEBUG_GROUP2_U = 0.0f;
-        public static float DEBUG_GROUP2_V = 0.01f;
-        public static float DEBUG_GROUP2_GAP = 0.025f;
-
-        public static float DEBUG_GROUP3_U = 0.0f;
-        public static float DEBUG_GROUP3_V = 0.01f;
-        public static float DEBUG_GROUP3_GAP = 0.025f;
-
-        /** 根据当前调试变量动态构建 EggCartonItemRenderConfig */
-        private static EggCartonItemRenderConfig buildDebugConfig() {
-            return new EggCartonItemRenderConfig(
-                    DEBUG_GRID, DEBUG_SCALE, DEBUG_HEIGHT_OFFSET,
-                    DEBUG_NORTH_OFFSET_X, DEBUG_NORTH_OFFSET_Z,
-                    DEBUG_SOUTH_OFFSET_X, DEBUG_SOUTH_OFFSET_Z,
-                    DEBUG_WEST_OFFSET_X, DEBUG_WEST_OFFSET_Z,
-                    DEBUG_EAST_OFFSET_X, DEBUG_EAST_OFFSET_Z,
-                    DEBUG_GROUP0_U, DEBUG_GROUP0_V, DEBUG_GROUP0_GAP,
-                    DEBUG_GROUP1_U, DEBUG_GROUP1_V, DEBUG_GROUP1_GAP,
-                    DEBUG_GROUP2_U, DEBUG_GROUP2_V, DEBUG_GROUP2_GAP,
-                    DEBUG_GROUP3_U, DEBUG_GROUP3_V, DEBUG_GROUP3_GAP
-            );
-        }
-    }
-
-    static {
-        // 鸡蛋
-        CONFIG_MAP.put(Items.EGG, EggCartonItemRenderConfig.DEFAULT);
-
-        // 海龟蛋
-        CONFIG_MAP.put(Items.TURTLE_EGG, new EggCartonItemRenderConfig(
-                4, 1.0f, 0.02f,
-                -0.5f, -0.5f,
-                -0.48f, -0.52f,
-                -0.47f, -0.5f,
-                -0.5f, -0.52f,
-                0.02f, 0.01f, 0.025f,
-                0.025f, 0.01f, 0.025f,
-                0.0f, 0.01f, 0.025f,
-                0.0f, 0.01f, 0.025f
-        ));
     }
 }

@@ -17,6 +17,14 @@ import org.dfoodexpand.block.PicnicBasketBlock;
 import org.dfoodexpand.block.entity.PicnicBasketBlockEntity;
 import org.dfoodexpand.client.render.model.ModModelLoader;
 
+/**
+ * 野餐篮内容的客户端绘制。
+ * <p>
+ * 篮盖打开且篮中有物品时，按物品与数量选取摆放模型：每种可放物品在资源包中各有若干套
+ * 摆放模型，模型标识符由 {@link ModModelLoader} 依
+ * {@link org.dfoodexpand.config.PicnicBasketContentConfig} 生成。
+ * </p>
+ */
 public class PicnicBasketBlockEntityRenderer implements BlockEntityRenderer<PicnicBasketBlockEntity> {
     private final BakedModelManager modelManager;
     private final BlockModelRenderer modelRenderer;

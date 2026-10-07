@@ -5,7 +5,7 @@ import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
-import org.dfood.ThreedFood;
+import org.dfood.DecorativeFood;
 import org.dfoodexpand.block.PicnicBasketBlock;
 import org.dfoodexpand.block.entity.*;
 
@@ -31,7 +31,7 @@ public class ModBlockEntityTypes {
     ));
 
     private static <T extends BlockEntity> BlockEntityType<T> register(String id, BlockEntityType.Builder<T> builder) {
-        return Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(ThreedFood.MOD_ID, id), builder.build(null));
+        return Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(DecorativeFood.MOD_ID, id), builder.build(null));
     }
 
     public static void registerAll() {}

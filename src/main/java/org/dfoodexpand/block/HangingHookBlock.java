@@ -4,10 +4,8 @@ import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.Inventory;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
@@ -25,14 +23,18 @@ import net.minecraft.world.WorldAccess;
 import net.minecraft.world.WorldView;
 import org.dfood.util.DFoodUtils;
 import org.dfoodexpand.block.entity.HangingHookBlockEntity;
-import org.dfoodexpand.registry.ModItemTags;
+import org.dfoodexpand.config.ModConfigs;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashSet;
-import java.util.Set;
-
+/**
+ * 横杆钩方块。
+ * <p>
+ * 沿朝向分为四个挂点，可挂物品清单与各物品是否需要向下多占一格空间，均由
+ * {@link org.dfoodexpand.config.HangingHookContentConfig} 决定；物品挂上之后的摆放姿态
+ * 由客户端的 {@code HangingHookRenderConfig} 决定。
+ * </p>
+ */
 public class HangingHookBlock extends BlockWithEntity {
-    private static final Set<Item> TWO_BLOCK_SPACE_ITEMS = new HashSet<>();
     public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
     private static final VoxelShape WEST_SHAPE = Block.createCuboidShape(0,10,0,2,16,16);
     private static final VoxelShape NORTH_SHAPE = Block.createCuboidShape(0,10,0,16,16,2);
@@ -41,11 +43,6 @@ public class HangingHookBlock extends BlockWithEntity {
 
     public HangingHookBlock(Settings settings) {
         super(settings);
-    }
-
-    static {
-        TWO_BLOCK_SPACE_ITEMS.add(Items.SALMON);
-        TWO_BLOCK_SPACE_ITEMS.add(Items.COOKED_SALMON);
     }
 
     @Override
@@ -75,7 +72,7 @@ public class HangingHookBlock extends BlockWithEntity {
 
         if (hookStack.isEmpty()) {
             // 挂钩为空，尝试悬挂物品
-            if (!handStack.isEmpty() && handStack.isIn(ModItemTags.HANGABLE_ITEMS)) {
+            if (!handStack.isEmpty() && ModConfigs.hangingHookContent().allows(handStack)) {
                 // 检查是否需要两格空间
                 if (needsTwoBlockSpace(handStack)) {
                     // 检查下方是否为空气
@@ -159,10 +156,10 @@ public class HangingHookBlock extends BlockWithEntity {
     }
 
     /**
-     * 判断物品是否需要两格空间
+     * 判断物品是否需要两格空间。
      */
     public static boolean needsTwoBlockSpace(ItemStack stack) {
-        return TWO_BLOCK_SPACE_ITEMS.contains(stack.getItem());
+        return ModConfigs.hangingHookContent().needsTwoBlockSpace(stack);
     }
 
     @Override

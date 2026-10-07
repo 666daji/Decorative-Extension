@@ -7,24 +7,26 @@ import net.minecraft.client.render.block.BlockRenderManager;
 import net.minecraft.client.render.block.entity.BlockEntityRenderer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.RotationAxis;
 import net.minecraft.util.math.random.Random;
 import org.dfood.util.DFoodUtils;
 import org.dfoodexpand.block.HangingHookBlock;
 import org.dfoodexpand.block.entity.HangingHookBlockEntity;
-import org.dfoodexpand.client.render.RenderUtil;
+import org.dfoodexpand.client.config.ClientConfigs;
+import org.dfoodexpand.client.config.RenderTransform;
+import org.dfoodexpand.client.render.RenderTransforms;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.function.Consumer;
-
+/**
+ * 横杆钩悬挂物的客户端绘制。
+ * <p>
+ * 横杆沿朝向分为四个挂点，物品挂在横杆下方并按方块模型渲染；物品的摆放姿态由
+ * {@link org.dfoodexpand.client.config.HangingHookRenderConfig} 配置给出，未登记姿态的
+ * 物品按挂点原始位置渲染。
+ * </p>
+ */
 public class HangingHookBlockEntityRenderer implements BlockEntityRenderer<HangingHookBlockEntity> {
-    public static final Map<Item, Consumer<MatrixStack>> ITEM_TRANSFORMS = new HashMap<>();
-
     protected final BlockRenderManager blockRenderer;
 
     public HangingHookBlockEntityRenderer(BlockEntityRendererFactory.Context context) {
@@ -32,38 +34,17 @@ public class HangingHookBlockEntityRenderer implements BlockEntityRenderer<Hangi
     }
 
     /**
-     * 应用物品的特殊变换
-     * @param item 对应的物品堆栈
-     * @param matrixStack 初始矩阵堆栈
-     * @apiNote 如果没有对应的变化则不进行任何操作
+     * 将物品摆到挂点上。
+     *
+     * @param item        悬挂的物品堆叠
+     * @param matrixStack 已经定位到横杆挂点的矩阵堆栈
+     * @apiNote 未登记姿态的物品不做任何变换
      */
     public static void applyTransformation(ItemStack item, MatrixStack matrixStack) {
-        if (ITEM_TRANSFORMS.containsKey(item.getItem())){
-            ITEM_TRANSFORMS.get(item.getItem()).accept(matrixStack);
+        RenderTransform transform = ClientConfigs.hangingHookRender().transformFor(item.getItem());
+        if (transform != null) {
+            RenderTransforms.apply(transform, matrixStack);
         }
-    }
-
-    static {
-        ITEM_TRANSFORMS.put(Items.COD, matrixStack -> {
-            matrixStack.translate(0.87f,  -0.64f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.COOKED_COD, matrixStack -> {
-            matrixStack.translate(0.87f,  -0.64f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.SALMON, matrixStack -> {
-            matrixStack.translate(0.93f,  -0.85f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.COOKED_SALMON, matrixStack -> {
-            matrixStack.translate(0.93f,  -0.85f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.TROPICAL_FISH, matrixStack -> {
-            matrixStack.translate(0.94f,  -0.6f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
     }
 
     @Override

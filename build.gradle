@@ -56,9 +56,9 @@ dependencies {
 
     modApi "maven.modrinth:decorative-food:${project.decorative_food_version}"
 
-//    modImplementation "maven.modrinth:tw-core:${project.tw_core_version}"
+    modImplementation "maven.modrinth:tw-core:${project.tw_core_version}"
     // Quickly apply when updating the tw-core locally
-    modImplementation "org.twcore:tw-core:${project.tw_core_version}"
+//    modImplementation "org.twcore:tw-core:${project.tw_core_version}"
 }
 
 processResources {

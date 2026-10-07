@@ -1,6 +1,7 @@
 package org.dfoodexpand;
 
 import net.fabricmc.api.ModInitializer;
+import org.dfoodexpand.config.ModConfigs;
 import org.dfoodexpand.registry.RegistryInit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,5 +27,6 @@ public class DFoodExpand implements ModInitializer {
      */
     private static void register() {
         TwModManager.IMPL.register(MOD_ID, 1);
+        ModConfigs.registerAll();
     }
 }

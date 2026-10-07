@@ -28,11 +28,19 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import org.dfoodexpand.block.entity.EggCartonBlockEntity;
-import org.dfoodexpand.registry.ModItemTags;
+import org.dfoodexpand.config.ModConfigs;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
+/**
+ * 鸡蛋盒方块。
+ * <p>
+ * 盒盖可开关：盖着时可整盒取下并保留内容，打开时可逐格取放物品。可放物品清单由
+ * {@link org.dfoodexpand.config.EggCartonContentConfig} 决定；物品放进盒中之后的摆放由
+ * 客户端的 {@code EggCartonRenderConfig} 决定。
+ * </p>
+ */
 public class EggCartonBlock extends BlockWithEntity {
     public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
     public static final BooleanProperty OPEN = Properties.OPEN;
@@ -84,7 +92,7 @@ public class EggCartonBlock extends BlockWithEntity {
                 ItemStack slotStack = eggEntity.getStack(index);
 
                 if (slotStack.isEmpty()) {
-                    if (handStack.isIn(ModItemTags.EGG_CARTON_ITEMS)) {
+                    if (ModConfigs.eggCartonContent().allows(handStack.getItem())) {
                         if (!world.isClient) {
                             ItemStack toPlace = handStack.copy();
                             toPlace.setCount(1);

@@ -7,85 +7,43 @@ import net.minecraft.client.render.block.BlockRenderManager;
 import net.minecraft.client.render.block.entity.BlockEntityRenderer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.RotationAxis;
 import net.minecraft.util.math.random.Random;
 import org.dfood.util.DFoodUtils;
 import org.dfoodexpand.block.HookBlock;
 import org.dfoodexpand.block.entity.HookBlockEntity;
-import org.dfoodexpand.client.render.RenderUtil;
+import org.dfoodexpand.client.config.ClientConfigs;
+import org.dfoodexpand.client.config.RenderTransform;
+import org.dfoodexpand.client.render.RenderTransforms;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.function.Consumer;
-
+/**
+ * 单钩悬挂物的客户端绘制。
+ * <p>
+ * 钩子只有一个挂点，物品挂在钩下方并按方块模型渲染；物品的摆放姿态由
+ * {@link org.dfoodexpand.client.config.HookRenderConfig} 配置给出，未登记姿态的物品
+ * 按挂点原始位置渲染。
+ * </p>
+ */
 public class HookBlockEntityRenderer implements BlockEntityRenderer<HookBlockEntity> {
-    public static final Map<Item, Consumer<MatrixStack>> ITEM_TRANSFORMS = new HashMap<>();
-
     protected final BlockRenderManager blockRenderer;
 
     public HookBlockEntityRenderer(BlockEntityRendererFactory.Context context) {
         this.blockRenderer = context.getRenderManager();
     }
 
+    /**
+     * 将物品摆到挂点上。
+     *
+     * @param itemStack   悬挂的物品堆叠
+     * @param matrixStack 已经定位到钩子挂点的矩阵堆栈
+     */
     public static void applyTransformation(ItemStack itemStack, MatrixStack matrixStack) {
-        Consumer<MatrixStack> transform = ITEM_TRANSFORMS.get(itemStack.getItem());
+        RenderTransform transform = ClientConfigs.hookRender().transformFor(itemStack.getItem());
         if (transform != null) {
-            transform.accept(matrixStack);
+            RenderTransforms.apply(transform, matrixStack);
         }
-    }
-
-    static {
-        ITEM_TRANSFORMS.put(Items.COD, matrixStack -> {
-            matrixStack.translate(0.45f, -0.8f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.COOKED_COD, matrixStack -> {
-            matrixStack.translate(0.45f, -0.8f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.SALMON, matrixStack -> {
-            matrixStack.translate(0.5f, -0.85f, 0.1f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.COOKED_SALMON, matrixStack -> {
-            matrixStack.translate(0.5f, -0.85f, 0.1f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.TROPICAL_FISH, matrixStack -> {
-            matrixStack.translate(0.5f, -0.8f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-
-        ITEM_TRANSFORMS.put(Items.BEEF, matrixStack -> {
-            matrixStack.translate(0.6f, -0.85f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.COOKED_BEEF, matrixStack -> {
-            matrixStack.translate(0.6f, -0.85f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.PORKCHOP, matrixStack -> {
-            matrixStack.translate(0.6f, -0.85f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.COOKED_PORKCHOP, matrixStack -> {
-            matrixStack.translate(0.6f, -0.85f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-        });
-        ITEM_TRANSFORMS.put(Items.MUTTON, matrixStack -> {
-            matrixStack.translate(-0.55f, -0.85f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-            matrixStack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(270f));
-        });
-        ITEM_TRANSFORMS.put(Items.COOKED_MUTTON, matrixStack -> {
-            matrixStack.translate(-0.55f, -0.85f, 0.14f);
-            RenderUtil.BASE_MUL.accept(matrixStack);
-            matrixStack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(270f));
-        });
     }
 
     @Override

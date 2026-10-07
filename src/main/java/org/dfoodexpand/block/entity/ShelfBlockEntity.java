@@ -24,27 +24,28 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
 import org.dfoodexpand.block.ShelfBlock;
+import org.dfoodexpand.config.ModConfigs;
+import org.dfoodexpand.config.ShelfContentConfig;
 import org.dfoodexpand.mixin.FlowerPotBlockAccessor;
 import org.dfoodexpand.registry.ModBlockEntityTypes;
 import org.twcore.api.block.UpPlaceBlockEntity;
 
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
-import java.util.function.Predicate;
 
+/**
+ * 木架子方块实体。
+ * <p>
+ * 两个槽位，每槽一件。可放物品清单与是否允许摆花盆由
+ * {@link org.dfoodexpand.config.ShelfContentConfig} 决定；花盆与花的对应关系
+ * 取自原版数据，架上花盆插花之后按对应的带花方块渲染。
+ * </p>
+ */
 public class ShelfBlockEntity extends UpPlaceBlockEntity {
     private static final int INVENTORY_SIZE = 2;
     private static final int MAX_STACK_SIZE = 1;
 
     private String flowerSlot0 = "";  // 槽位0的花ID，空字符串表示没有花
     private String flowerSlot1 = "";  // 槽位1的花ID，空字符串表示没有花
-
-    /**
-     * 允许放置在架子上的物品
-     * @see ShelfBlockEntity#isValidItem
-     * */
-    public static final Set<Predicate<ItemStack>> CanPlaceItem = new HashSet<>();
 
     public ShelfBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.SHELF, pos, state, INVENTORY_SIZE);
@@ -172,12 +173,18 @@ public class ShelfBlockEntity extends UpPlaceBlockEntity {
 
     @Override
     public boolean isValidItem(ItemStack stack) {
-        for (Predicate<ItemStack> canItem : CanPlaceItem) {
-            if (canItem.test(stack)) {
-                return true;
-            }
+        ShelfContentConfig settings = ModConfigs.shelfContent();
+
+        if (settings.allowsItem(stack.getItem())) {
+            return true;
         }
-        return canInsertFlower(stack);
+
+        if (!settings.allowFlowerPots()) {
+            return false;
+        }
+
+        // 花盆本身，以及可以插进架上空花盆的花
+        return isFlowerPot(stack) || canInsertFlower(stack);
     }
 
     /**
@@ -427,10 +434,5 @@ public class ShelfBlockEntity extends UpPlaceBlockEntity {
             }
         }
         return false;
-    }
-
-    static {
-        // 花盆
-        CanPlaceItem.add(stack -> stack.getItem() instanceof BlockItem blockItem && blockItem.getBlock() instanceof FlowerPotBlock);
     }
 }

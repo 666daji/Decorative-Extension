@@ -5,9 +5,7 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.Inventories;
 import net.minecraft.inventory.Inventory;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.listener.ClientPlayPacketListener;
 import net.minecraft.network.packet.Packet;
@@ -17,24 +15,18 @@ import net.minecraft.util.math.BlockPos;
 import org.dfoodexpand.registry.ModBlockEntityTypes;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.Map;
-
+/**
+ * 野餐篮方块实体。
+ * <p>
+ * 只有一个槽位，同一时刻只存一种物品，可存的物品种类与各自的叠放上限由
+ * {@link org.dfoodexpand.config.PicnicBasketContentConfig} 决定。
+ * </p>
+ */
 public class PicnicBasketBlockEntity extends BlockEntity implements Inventory {
-    public static final Map<Item, Integer> CAN_PLACE_COUNT = new HashMap<>();
-
     protected final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(1, ItemStack.EMPTY);
 
     public PicnicBasketBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.PICNIC_BASKET, pos, state);
-    }
-
-    public static int getCanPlaceCount(Item item) {
-        if (CAN_PLACE_COUNT.containsKey(item)) {
-            return CAN_PLACE_COUNT.get(item);
-        }
-
-        return 0;
     }
 
     @Override
@@ -120,23 +112,5 @@ public class PicnicBasketBlockEntity extends BlockEntity implements Inventory {
     @Override
     public @Nullable Packet<ClientPlayPacketListener> toUpdatePacket() {
         return BlockEntityUpdateS2CPacket.create(this);
-    }
-
-    static {
-        CAN_PLACE_COUNT.put(Items.SALMON, 6);
-        CAN_PLACE_COUNT.put(Items.COOKED_SALMON, 6);
-        CAN_PLACE_COUNT.put(Items.GLOW_BERRIES, 6);
-        CAN_PLACE_COUNT.put(Items.CARROT, 6);
-        CAN_PLACE_COUNT.put(Items.GOLDEN_CARROT, 6);
-        CAN_PLACE_COUNT.put(Items.SWEET_BERRIES, 6);
-        CAN_PLACE_COUNT.put(Items.BREAD, 4);
-        CAN_PLACE_COUNT.put(Items.APPLE, 6);
-        CAN_PLACE_COUNT.put(Items.GOLDEN_APPLE, 6);
-        CAN_PLACE_COUNT.put(Items.BEETROOT, 6);
-        CAN_PLACE_COUNT.put(Items.POTATO, 6);
-        CAN_PLACE_COUNT.put(Items.BAKED_POTATO, 6);
-        CAN_PLACE_COUNT.put(Items.COD, 6);
-        CAN_PLACE_COUNT.put(Items.COOKED_COD, 6);
-        CAN_PLACE_COUNT.put(Items.CHORUS_FRUIT, 6);
     }
 }

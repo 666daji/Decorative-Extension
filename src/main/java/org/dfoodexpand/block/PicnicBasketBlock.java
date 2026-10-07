@@ -30,6 +30,7 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import org.dfood.util.DFoodUtils;
 import org.dfoodexpand.block.entity.PicnicBasketBlockEntity;
+import org.dfoodexpand.config.ModConfigs;
 import org.dfoodexpand.registry.ModBlocks;
 import org.jetbrains.annotations.Nullable;
 import org.twcore.api.block.HaveClickInteractBlock;
@@ -108,7 +109,7 @@ public class PicnicBasketBlock extends BlockWithEntity implements HaveClickInter
         }
 
         ItemStack basketStack = blockEntity.getStack(0);
-        int maxCount = PicnicBasketBlockEntity.getCanPlaceCount(stack.getItem());
+        int maxCount = ModConfigs.picnicBasketContent().maxCount(stack.getItem());
 
         // 放入物品
         boolean canInsert = maxCount > 0 &&

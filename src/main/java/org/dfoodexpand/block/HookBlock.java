@@ -4,10 +4,8 @@ import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.Inventory;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
@@ -28,39 +26,24 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
 import net.minecraft.world.WorldView;
 import org.dfoodexpand.block.entity.HookBlockEntity;
+import org.dfoodexpand.config.ModConfigs;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashSet;
-import java.util.Set;
-
+/**
+ * 单钩方块。
+ * <p>
+ * 单个挂点，可挂物品清单由 {@link org.dfoodexpand.config.HookContentConfig} 决定；
+ * 物品挂上之后的摆放姿态由客户端的 {@code HookRenderConfig} 决定。
+ * </p>
+ */
 public class HookBlock extends BlockWithEntity {
-    private static final Set<Item> TWO_BLOCK_SPACE_ITEMS = new HashSet<>();
-    public static final DirectionProperty FACING = Properties.HOPPER_FACING;
+    public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
     public static final BooleanProperty HAS_CHAIN = BooleanProperty.of("has_chain");
     protected static final VoxelShape SHAPE = Block.createCuboidShape(6.5, 8.0, 6.5, 9.5, 16.0, 9.5);
     protected static final VoxelShape SHAPE_MORE = Block.createCuboidShape(6.5, 6.0, 6.5, 9.5, 16.0, 9.5);
 
     public HookBlock(Settings settings) {
         super(settings);
-    }
-
-    static {
-        addAllowedItem(Items.BEEF);
-        addAllowedItem(Items.COOKED_BEEF);
-        addAllowedItem(Items.PORKCHOP);
-        addAllowedItem(Items.COOKED_PORKCHOP);
-        addAllowedItem(Items.MUTTON);
-        addAllowedItem(Items.COOKED_MUTTON);
-
-        addAllowedItem(Items.COD);
-        addAllowedItem(Items.COOKED_COD);
-        addAllowedItem(Items.SALMON);
-        addAllowedItem(Items.COOKED_SALMON);
-        addAllowedItem(Items.TROPICAL_FISH);
-    }
-
-    public static void addAllowedItem(Item item) {
-        TWO_BLOCK_SPACE_ITEMS.add(item);
     }
 
     @Override
@@ -116,7 +99,7 @@ public class HookBlock extends BlockWithEntity {
             return ActionResult.SUCCESS;
         } else {
             // 钩子为空
-            if (!handStack.isEmpty() && TWO_BLOCK_SPACE_ITEMS.contains(handStack.getItem())) {
+            if (!handStack.isEmpty() && ModConfigs.hookContent().allows(handStack.getItem())) {
                 ItemStack toPlace = handStack.copy();
                 toPlace.setCount(1);
                 hookEntity.setStack(0, toPlace);
