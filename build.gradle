@@ -33,6 +33,35 @@ java {
     withSourcesJar()
 }
 
+// Local integration run: enabled only when the sibling projects' compiled outputs exist.
+def jointIntegrationPresent = file('../TWCore/build/classes/java/main').exists() && file('../Baking-Process/build/classes/java/main').exists()
+
+if (jointIntegrationPresent) {
+sourceSets {
+    twCoreIntegration {
+        java.setSrcDirs([])
+        resources.setSrcDirs([])
+        output.classesDirs.from(file('../TWCore/build/classes/java/main'))
+        output.resourcesDir = file('../TWCore/build/resources/main')
+    }
+    bakingProcessIntegration {
+        java.setSrcDirs([])
+        resources.setSrcDirs([])
+        output.classesDirs.from(file('../Baking-Process/build/classes/java/main'))
+        output.resourcesDir = file('../Baking-Process/build/resources/main')
+    }
+}
+
+// Those source sets borrow the sibling projects' output directories; do not let empty
+// integration tasks clean the sibling resources (they are built by their own projects).
+tasks.configureEach { t ->
+    if (t.name in ['compileTwCoreIntegrationJava', 'processTwCoreIntegrationResources',
+                   'compileBakingProcessIntegrationJava', 'processBakingProcessIntegrationResources']) {
+        t.enabled = false
+    }
+}
+}
+
 minecraft {
     // The mappings can be changed at any time and must be in the following format.
     // Channel:   Version:
@@ -105,6 +134,17 @@ minecraft {
         client {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
+            // Local integration run: load TW Core and Baking Process from their compiled outputs.
+            if (jointIntegrationPresent) {
+            mods {
+                tw_core {
+                    source sourceSets.twCoreIntegration
+                }
+                baking_process {
+                    source sourceSets.bakingProcessIntegration
+                }
+            }
+            }
         }
 
         server {
