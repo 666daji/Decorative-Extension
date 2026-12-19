@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/egg",
+  "textures": {
+    "0": "dfood_expand:block/turtle_egg"
+  }
+}

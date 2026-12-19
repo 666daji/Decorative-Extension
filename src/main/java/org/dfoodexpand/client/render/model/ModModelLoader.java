@@ -6,6 +6,7 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.dfoodexpand.DFoodExpand;
+import org.dfoodexpand.client.config.ClientConfigs;
 import org.dfoodexpand.config.ModConfigs;
 import org.dfoodexpand.config.PicnicBasketContentConfig;
 
@@ -15,6 +16,9 @@ public class ModModelLoader {
      * 存储所有需要加载的模型标识符。
      */
     public static void initModels(ModelEvent.RegisterAdditional event) {
+        for (ResourceLocation modelId : ClientConfigs.eggCarton().customModels()) {
+            event.register(modelId);
+        }
         for (PicnicBasketContentConfig.Entry entry : ModConfigs.picnicBasketContent().items()) {
             Item item = BuiltInRegistries.ITEM.get(entry.item());
             if (item == null || item == net.minecraft.world.item.Items.AIR) continue;

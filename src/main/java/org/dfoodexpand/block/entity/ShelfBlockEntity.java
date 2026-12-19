@@ -71,8 +71,33 @@ public class ShelfBlockEntity extends UpPlaceBlockEntity {
         ItemStack one=stack.copy(); one.setCount(1); setItem(slot,one); markDirtyAndSync(); return Result.of(one,InteractionResult.SUCCESS);
     }
     @Override public Result tryFetchItem(Player player, BlockHitResult hit) {
-        // Fabric master intentionally disables direct shelf retrieval; use block breaking to recover contents.
+        for (int i = getContainerSize() - 1; i >= 0; i--) {
+            ItemStack stack = getItem(i);
+            if (stack.isEmpty()) continue;
+            if (isPot(stack) && !flower(i).isEmpty()) {
+                net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.tryParse(flower(i));
+                Block flowerBlock = id == null ? Blocks.AIR : BuiltInRegistries.BLOCK.get(id);
+                if (flowerBlock != Blocks.AIR) {
+                    ItemStack flowerStack = new ItemStack(flowerBlock);
+                    giveOrDrop(player, flowerStack);
+                    setFlower(i, "");
+                    markDirtyAndSync();
+                    return Result.of(flowerStack, InteractionResult.SUCCESS);
+                }
+                setFlower(i, "");
+            }
+            ItemStack extracted = stack.copy();
+            extracted.setCount(1);
+            setItem(i, ItemStack.EMPTY);
+            setFlower(i, "");
+            giveOrDrop(player, extracted);
+            markDirtyAndSync();
+            return Result.of(extracted, InteractionResult.SUCCESS);
+        }
         return Result.of(InteractionResult.PASS);
+    }
+    private static void giveOrDrop(Player player, ItemStack stack) {
+        if (!player.getInventory().add(stack)) player.drop(stack, false);
     }
     public java.util.List<ItemStack> getDroppedStacks() {
         java.util.List<ItemStack> drops = new java.util.ArrayList<>();

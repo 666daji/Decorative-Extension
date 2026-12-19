@@ -34,6 +34,7 @@ public class ShelfBlock extends UpPlaceBlock {
     @Override public VoxelShape getBaseShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return switch (state.getValue(FACING)) { case NORTH -> NORTH; case SOUTH -> SOUTH; case WEST -> WEST; case EAST -> EAST; default -> Shapes.block(); };
     }
+    @Override public net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) { return net.minecraft.world.level.block.RenderShape.MODEL; }
     @Override public boolean canFetched(UpPlaceBlockEntity entity, ItemStack stack) {
         ShelfBlockEntity shelf=(ShelfBlockEntity)entity;
         if (entity.isEmpty()) return false;
