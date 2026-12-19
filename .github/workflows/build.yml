@@ -49,9 +49,10 @@ jobs:
         shell: bash
         run: |
           mkdir -p build/release
-          mapfile -t jars < <(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | sort)
+          # jarJar 会把 MixinExtras 等运行期依赖打进 -all.jar；普通 jar 缺少这些依赖，不能直接给玩家用。
+          mapfile -t jars < <(find build/libs -maxdepth 1 -type f -name '*-all.jar' | sort)
           if [[ ${#jars[@]} -ne 1 ]]; then
-            echo "Expected exactly one non-sources mod JAR, found ${#jars[@]}" >&2
+            echo "Expected exactly one bundled (jarJar) mod JAR, found ${#jars[@]}" >&2
             printf '%s\n' "${jars[@]}" >&2
             exit 1
           fi
