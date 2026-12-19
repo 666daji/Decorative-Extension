@@ -52,9 +52,14 @@ public class ModItems {
     // 钩子
     public static final RegistryObject<Item> HOOK = registerItem(ModBlocks.HOOK, new Item.Properties());
 
+    public static final RegistryObject<Item> EGG_CARTON = registerItem(ModBlocks.EGG_CARTON, new Item.Properties());
+
+    public static final RegistryObject<Item> WOODEN_SHELF = registerItem(ModBlocks.WOODEN_SHELF, new Item.Properties().stacksTo(1));
+
     private static RegistryObject<Item> registerItem(RegistryObject<Block> block) {
         return registerItem(block, new Item.Properties());
     }
+
 
     private static RegistryObject<Item> registerItem(RegistryObject<Block> block, Item.Properties settings) {
         return ITEMS.register(Objects.requireNonNull(block.getId()).getPath(), () -> new BlockItem(block.get(), settings));

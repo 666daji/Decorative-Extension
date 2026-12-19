@@ -7,6 +7,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.dfoodexpand.DFoodExpand;
 import org.dfoodexpand.block.PicnicBasketBlock;
+import org.dfoodexpand.block.ShelfBlock;
 import org.dfoodexpand.block.entity.*;
 
 public class ModBlockEntityTypes {
@@ -35,6 +36,14 @@ public class ModBlockEntityTypes {
                             HookBlockEntity::new,
                             ModBlocks.HOOK.get()
                     ).build(null));;
+
+    public static final RegistryObject<BlockEntityType<EggCartonBlockEntity>> EGG_CARTON =
+            BLOCK_ENTITY_TYPES.register("egg_carton", () -> BlockEntityType.Builder.of(
+                    EggCartonBlockEntity::new, ModBlocks.EGG_CARTON.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<ShelfBlockEntity>> SHELF =
+            BLOCK_ENTITY_TYPES.register("shelf", () -> BlockEntityType.Builder.of(
+                    ShelfBlockEntity::new, ModBlocks.WOODEN_SHELF.get()).build(null));
 
     public static void registerAll(IEventBus modEventBus) {
         BLOCK_ENTITY_TYPES.register(modEventBus);

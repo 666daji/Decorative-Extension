@@ -8,9 +8,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -28,35 +26,15 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.dfoodexpand.block.entity.HookBlockEntity;
+import org.dfoodexpand.config.ModConfigs;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashSet;
-import java.util.Set;
 
 public class HookBlock extends BaseEntityBlock {
-    private static final Set<Item> TWO_BLOCK_SPACE_ITEMS = new HashSet<>();
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty HAS_CHAIN = BooleanProperty.create("has_chain");
     protected static final VoxelShape SHAPE = Block.box(6.5, 8.0, 6.5, 9.5, 16.0, 9.5);
     protected static final VoxelShape SHAPE_MORE = Block.box(6.5, 6.0, 6.5, 9.5, 16.0, 9.5);
-
-    static {
-        addAllowedItem(Items.BEEF);
-        addAllowedItem(Items.COOKED_BEEF);
-        addAllowedItem(Items.PORKCHOP);
-        addAllowedItem(Items.COOKED_PORKCHOP);
-        addAllowedItem(Items.MUTTON);
-        addAllowedItem(Items.COOKED_MUTTON);
-        addAllowedItem(Items.COD);
-        addAllowedItem(Items.COOKED_COD);
-        addAllowedItem(Items.SALMON);
-        addAllowedItem(Items.COOKED_SALMON);
-        addAllowedItem(Items.TROPICAL_FISH);
-    }
-
-    public static void addAllowedItem(Item item) {
-        TWO_BLOCK_SPACE_ITEMS.add(item);
-    }
 
     public HookBlock(Properties properties) {
         super(properties);
@@ -118,7 +96,7 @@ public class HookBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         } else {
             // 钩子为空
-            if (!handStack.isEmpty() && TWO_BLOCK_SPACE_ITEMS.contains(handStack.getItem())) {
+            if (!handStack.isEmpty() && ModConfigs.hookContent().allows(handStack.getItem())) {
                 ItemStack toPlace = handStack.copy();
                 toPlace.setCount(1);
                 hookEntity.setItem(0, toPlace);

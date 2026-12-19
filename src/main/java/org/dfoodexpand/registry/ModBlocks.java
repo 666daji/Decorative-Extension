@@ -13,7 +13,9 @@ import org.dfoodexpand.DFoodExpand;
 import org.dfoodexpand.block.ChairBlock;
 import org.dfoodexpand.block.HangingHookBlock;
 import org.dfoodexpand.block.HookBlock;
+import org.dfoodexpand.block.EggCartonBlock;
 import org.dfoodexpand.block.PicnicBasketBlock;
+import org.dfoodexpand.block.ShelfBlock;
 
 import java.util.function.Supplier;
 
@@ -86,6 +88,12 @@ public class ModBlocks {
 
     // 钩子
     public static final RegistryObject<Block> HOOK = register("hook", () -> new HookBlock(Block.Properties.of()));
+
+    public static final RegistryObject<Block> EGG_CARTON = register("egg_carton",
+            () -> new EggCartonBlock(Block.Properties.of().mapColor(MapColor.WOOL).strength(1.0F, 1.0F).sound(SoundType.WOOL).noOcclusion()));
+
+    public static final RegistryObject<Block> WOODEN_SHELF = register("wooden_shelf",
+            () -> new ShelfBlock(Block.Properties.of().mapColor(MapColor.WOOD).strength(1.0F, 2.0F).sound(SoundType.WOOD).noOcclusion()));
 
     private static RegistryObject<Block> register(String id, Supplier<Block> blockSupplier) {
         return BLOCKS.register(id, blockSupplier);

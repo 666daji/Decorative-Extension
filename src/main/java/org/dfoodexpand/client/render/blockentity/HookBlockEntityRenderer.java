@@ -14,6 +14,8 @@ import org.dfood.util.DFoodUtils;
 import org.dfoodexpand.block.HookBlock;
 import org.dfoodexpand.block.entity.HookBlockEntity;
 import org.dfoodexpand.client.render.RenderUtil;
+import org.dfoodexpand.client.config.ClientConfigs;
+import org.dfoodexpand.client.config.RenderTransforms;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -123,6 +125,7 @@ public class HookBlockEntityRenderer implements BlockEntityRenderer<HookBlockEnt
 
         // 应用物品特定变换
         applyTransformation(stack, poseStack);
+        RenderTransforms.apply(stack.getItem(), ClientConfigs.hook().transforms(), poseStack);
 
         // 将物品渲染为对应方块
         BlockState renderState = DFoodUtils.getBlockStateFromItem(stack.getItem());

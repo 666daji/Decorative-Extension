@@ -1,7 +1,6 @@
 {
   "itemgroup.dfood_expand": "TW's Decorative Extension",
   "jade.modName.dfood_expand": "TW's Decorative Extension",
-
   "block.dfood_expand.iron_hanging_hook": "Iron Hanging Hook",
   "block.dfood_expand.copper_hanging_hook": "Copper Hanging Hook",
   "block.dfood_expand.iron_rack_hanging_hook": "Iron Rack Hanging Hook",
@@ -23,16 +22,14 @@
   "block.dfood_expand.green_picnic_basket": "Green Picnic Basket",
   "block.dfood_expand.red_picnic_basket": "Red Picnic Basket",
   "block.dfood_expand.black_picnic_basket": "Black Picnic Basket",
-
   "block.dfood_expand.hook": "Hook",
-
   "config.jade.plugin_dfood_expand": "TW's Decorative Extension",
   "config.jade.plugin_dfood_expand.picnic_basket": "Picnic Basket Hints",
   "jade.dfood_expand.basket.open": "Left-click to open the picnic basket",
   "jade.dfood_expand.basket.remove_carpet": "Sneak and left-click to remove the dyed carpet",
   "jade.dfood_expand.basket.add_carpet": "Can be covered with a dyed carpet",
-
   "modmenu.nameTranslation.tw-decorative-extension": "TW's Decorative Extension",
   "modmenu.descriptionTranslation.tw-decorative-extension": "A decoration mod based on Decorative Food, not purely decorative!",
-  "modmenu.summaryTranslation.tw-decorative-extension": "A decoration mod based on Decorative Food, not purely decorative!"
+  "modmenu.summaryTranslation.tw-decorative-extension": "A decoration mod based on Decorative Food, not purely decorative!",
+  "block.dfood_expand.wooden_shelf": "Wooden Shelf"
 }

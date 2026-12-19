@@ -1,0 +1,3 @@
+package org.dfoodexpand.client.config;
+import com.mojang.serialization.Codec; import org.twcore.api.config.ConfigInfluencer; import java.util.List; import java.util.Map; import net.minecraft.resources.ResourceLocation;
+public record HookRenderConfig(Map<ResourceLocation, RenderTransform> transforms) { public static final Codec<HookRenderConfig> CODEC=RenderConfigCodecs.TRANSFORMS.fieldOf("transforms").xmap(HookRenderConfig::new, HookRenderConfig::transforms).codec(); public static final java.util.function.Function<List<ConfigInfluencer<?>>,HookRenderConfig> DEFAULT=i->new HookRenderConfig(Map.of()); }

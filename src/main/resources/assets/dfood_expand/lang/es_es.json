@@ -1,7 +1,6 @@
 {
   "itemgroup.dfood_expand": "Extensión Decorativa de TW",
   "jade.modName.dfood_expand": "Extensión Decorativa de TW",
-
   "block.dfood_expand.iron_hanging_hook": "Gancho colgante de hierro",
   "block.dfood_expand.copper_hanging_hook": "Gancho colgante de cobre",
   "block.dfood_expand.iron_rack_hanging_hook": "Gancho de estante de hierro",
@@ -23,16 +22,14 @@
   "block.dfood_expand.green_picnic_basket": "Cesta de picnic verde",
   "block.dfood_expand.red_picnic_basket": "Cesta de picnic roja",
   "block.dfood_expand.black_picnic_basket": "Cesta de picnic negra",
-
   "block.dfood_expand.hook": "Gancho",
-
   "config.jade.plugin_dfood_expand": "Extensión Decorativa de TW",
   "config.jade.plugin_dfood_expand.picnic_basket": "Indicaciones de la cesta de picnic",
   "jade.dfood_expand.basket.open": "Haz clic izquierdo para abrir la cesta de picnic",
   "jade.dfood_expand.basket.remove_carpet": "Agáchate y haz clic izquierdo para quitar la alfombra teñida",
   "jade.dfood_expand.basket.add_carpet": "Se puede cubrir con una alfombra teñida",
-
   "modmenu.nameTranslation.tw-decorative-extension": "Extensión Decorativa de TW",
   "modmenu.descriptionTranslation.tw-decorative-extension": "¡Un mod de decoración basado en Comida Decorativa, no solo decoración!",
-  "modmenu.summaryTranslation.tw-decorative-extension": "¡Un mod de decoración basado en Comida Decorativa, no solo decoración!"
+  "modmenu.summaryTranslation.tw-decorative-extension": "¡Un mod de decoración basado en Comida Decorativa, no solo decoración!",
+  "block.dfood_expand.wooden_shelf": "Estante de Madera"
 }

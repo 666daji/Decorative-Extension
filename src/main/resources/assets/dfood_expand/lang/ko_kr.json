@@ -1,7 +1,6 @@
 {
   "itemgroup.dfood_expand": "TW의 장식 확장",
   "jade.modName.dfood_expand": "TW의 장식 확장",
-
   "block.dfood_expand.iron_hanging_hook": "철제 걸이 고리",
   "block.dfood_expand.copper_hanging_hook": "구리 걸이 고리",
   "block.dfood_expand.iron_rack_hanging_hook": "철제 선반 걸이 고리",
@@ -23,16 +22,14 @@
   "block.dfood_expand.green_picnic_basket": "초록색 피크닉 바구니",
   "block.dfood_expand.red_picnic_basket": "빨간색 피크닉 바구니",
   "block.dfood_expand.black_picnic_basket": "검은색 피크닉 바구니",
-
   "block.dfood_expand.hook": "후크",
-
   "config.jade.plugin_dfood_expand": "TW의 장식 확장",
   "config.jade.plugin_dfood_expand.picnic_basket": "피크닉 바구니 조작 팁",
   "jade.dfood_expand.basket.open": "좌클릭으로 피크닉 바구니 열기",
   "jade.dfood_expand.basket.remove_carpet": "웅크리고 좌클릭하면 염색된 카펫 제거",
   "jade.dfood_expand.basket.add_carpet": "염색된 카펫으로 덮을 수 있음",
-
   "modmenu.nameTranslation.tw-decorative-extension": "TW의 장식 확장",
   "modmenu.descriptionTranslation.tw-decorative-extension": "장식용 음식에 기반한 장식 모드, 순수한 장식이 아닙니다!",
-  "modmenu.summaryTranslation.tw-decorative-extension": "장식용 음식에 기반한 장식 모드, 순수한 장식이 아닙니다!"
+  "modmenu.summaryTranslation.tw-decorative-extension": "장식용 음식에 기반한 장식 모드, 순수한 장식이 아닙니다!",
+  "block.dfood_expand.wooden_shelf": "나무 선반"
 }

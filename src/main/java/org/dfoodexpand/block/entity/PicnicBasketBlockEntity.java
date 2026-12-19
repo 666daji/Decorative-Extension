@@ -9,27 +9,17 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.dfoodexpand.registry.ModBlockEntityTypes;
 
-import java.util.HashMap;
-import java.util.Map;
 
 public class PicnicBasketBlockEntity extends BlockEntity implements Container {
-    public static final Map<Item, Integer> CAN_PLACE_COUNT = new HashMap<>();
-
     protected final NonNullList<ItemStack> inventory = NonNullList.withSize(1, ItemStack.EMPTY);
 
     public PicnicBasketBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.PICNIC_BASKET.get(), pos, state);
-    }
-
-    public static int getCanPlaceCount(Item item) {
-        return CAN_PLACE_COUNT.getOrDefault(item, 0);
     }
 
     @Override
@@ -114,21 +104,4 @@ public class PicnicBasketBlockEntity extends BlockEntity implements Container {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    static {
-        CAN_PLACE_COUNT.put(Items.SALMON, 6);
-        CAN_PLACE_COUNT.put(Items.COOKED_SALMON, 6);
-        CAN_PLACE_COUNT.put(Items.GLOW_BERRIES, 6);
-        CAN_PLACE_COUNT.put(Items.CARROT, 6);
-        CAN_PLACE_COUNT.put(Items.GOLDEN_CARROT, 6);
-        CAN_PLACE_COUNT.put(Items.SWEET_BERRIES, 6);
-        CAN_PLACE_COUNT.put(Items.BREAD, 4);
-        CAN_PLACE_COUNT.put(Items.APPLE, 6);
-        CAN_PLACE_COUNT.put(Items.GOLDEN_APPLE, 6);
-        CAN_PLACE_COUNT.put(Items.BEETROOT, 6);
-        CAN_PLACE_COUNT.put(Items.POTATO, 6);
-        CAN_PLACE_COUNT.put(Items.BAKED_POTATO, 6);
-        CAN_PLACE_COUNT.put(Items.COD, 6);
-        CAN_PLACE_COUNT.put(Items.COOKED_COD, 6);
-        CAN_PLACE_COUNT.put(Items.CHORUS_FRUIT, 6);
-    }
 }

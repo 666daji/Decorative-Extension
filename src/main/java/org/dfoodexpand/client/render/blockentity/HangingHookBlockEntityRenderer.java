@@ -15,6 +15,8 @@ import net.minecraftforge.client.model.data.ModelData;
 import org.dfood.util.DFoodUtils;
 import org.dfoodexpand.block.HangingHookBlock;
 import org.dfoodexpand.block.entity.HangingHookBlockEntity;
+import org.dfoodexpand.client.config.ClientConfigs;
+import org.dfoodexpand.client.config.RenderTransforms;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -134,6 +136,7 @@ public class HangingHookBlockEntityRenderer implements BlockEntityRenderer<Hangi
         poseStack.translate(xOffset, yOffset, zOffset);
         poseStack.mulPose(Axis.YP.rotationDegrees(rotationY));
         applyTransformation(stack, poseStack);
+        RenderTransforms.apply(stack.getItem(), ClientConfigs.hangingHook().transforms(), poseStack);
 
         BlockState renderState = DFoodUtils.getBlockStateFromItem(stack.getItem());
         if (renderState != null) {

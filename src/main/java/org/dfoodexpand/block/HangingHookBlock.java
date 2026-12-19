@@ -9,9 +9,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -30,14 +28,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.dfood.block.FoodBlock;
 import org.dfood.util.DFoodUtils;
 import org.dfoodexpand.block.entity.HangingHookBlockEntity;
-import org.dfoodexpand.registry.ModTags; // 假设转译后的标签类
+import org.dfoodexpand.config.ModConfigs;
 
 import javax.annotation.Nullable;
-import java.util.HashSet;
-import java.util.Set;
 
 public class HangingHookBlock extends BaseEntityBlock {
-    private static final Set<Item> TWO_BLOCK_SPACE_ITEMS = new HashSet<>();
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape WEST_SHAPE = Block.box(0,10,0,2,16,16);
     private static final VoxelShape NORTH_SHAPE = Block.box(0,10,0,16,16,2);
@@ -47,11 +42,6 @@ public class HangingHookBlock extends BaseEntityBlock {
     public HangingHookBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    static {
-        TWO_BLOCK_SPACE_ITEMS.add(Items.SALMON);
-        TWO_BLOCK_SPACE_ITEMS.add(Items.COOKED_SALMON);
     }
 
     @Override
@@ -82,7 +72,7 @@ public class HangingHookBlock extends BaseEntityBlock {
 
         if (hookStack.isEmpty()) {
             // 挂钩为空，尝试悬挂物品
-            if (!handStack.isEmpty() && handStack.is(ModTags.HANGABLE_ITEMS)) { // 假设 ModTags 已转译
+            if (!handStack.isEmpty() && ModConfigs.hangingHookContent().allows(handStack)) { // 假设 ModTags 已转译
                 // 检查是否需要两格空间
                 if (needsTwoBlockSpace(handStack)) {
                     // 检查下方是否为空气
@@ -140,7 +130,7 @@ public class HangingHookBlock extends BaseEntityBlock {
     }
 
     public static boolean needsTwoBlockSpace(ItemStack stack) {
-        return TWO_BLOCK_SPACE_ITEMS.contains(stack.getItem());
+        return ModConfigs.hangingHookContent().needsTwoBlockSpace(stack);
     }
 
     @Override

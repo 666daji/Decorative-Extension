@@ -6,9 +6,12 @@
   "refmap": "dfood_expand.refmap.json",
   "mixins": [
     "ChickenMixin",
-    "ServerPlayerInteractionManagerMixin"
+    "FlowerPotBlockAccessor",
+    "ServerPlayerInteractionManagerMixin",
+    "SignBlockEntitySyncMixin"
   ],
   "client": [
+    "SignBlockEntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

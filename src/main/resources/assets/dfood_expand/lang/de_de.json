@@ -1,7 +1,6 @@
 {
   "itemgroup.dfood_expand": "TW's Dekorative Erweiterung",
   "jade.modName.dfood_expand": "TW's Dekorative Erweiterung",
-
   "block.dfood_expand.iron_hanging_hook": "Eisen-Hängehaken",
   "block.dfood_expand.copper_hanging_hook": "Kupfer-Hängehaken",
   "block.dfood_expand.iron_rack_hanging_hook": "Eisen-Gestell-Hängehaken",
@@ -23,16 +22,14 @@
   "block.dfood_expand.green_picnic_basket": "Grüner Picknickkorb",
   "block.dfood_expand.red_picnic_basket": "Roter Picknickkorb",
   "block.dfood_expand.black_picnic_basket": "Schwarzer Picknickkorb",
-
   "block.dfood_expand.hook": "Haken",
-
   "config.jade.plugin_dfood_expand": "TW's Dekorative Erweiterung",
   "config.jade.plugin_dfood_expand.picnic_basket": "Picknickkorb-Hinweise",
   "jade.dfood_expand.basket.open": "Linksklick, um den Picknickkorb zu öffnen",
   "jade.dfood_expand.basket.remove_carpet": "Schleichen und Linksklick, um den gefärbten Teppich zu entfernen",
   "jade.dfood_expand.basket.add_carpet": "Kann mit einem gefärbten Teppich bedeckt werden",
-
   "modmenu.nameTranslation.tw-decorative-extension": "TW's Dekorative Erweiterung",
   "modmenu.descriptionTranslation.tw-decorative-extension": "Ein Dekorationsmod basierend auf dekorativem Essen, nicht nur Dekoration!",
-  "modmenu.summaryTranslation.tw-decorative-extension": "Ein Dekorationsmod basierend auf dekorativem Essen, nicht nur Dekoration!"
+  "modmenu.summaryTranslation.tw-decorative-extension": "Ein Dekorationsmod basierend auf dekorativem Essen, nicht nur Dekoration!",
+  "block.dfood_expand.wooden_shelf": "Holzregal"
 }

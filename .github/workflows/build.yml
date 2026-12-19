@@ -1,0 +1,96 @@
+name: build-and-publish
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build Forge mod (including reobfJar)
+        run: ./gradlew --no-daemon build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Forge-Artifacts
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+      - name: Read release properties
+        id: props
+        shell: bash
+        run: |
+          echo "mod_version=$(grep -m1 '^mod_version=' gradle.properties | cut -d'=' -f2 | tr -d '\r')" >> "$GITHUB_OUTPUT"
+          echo "minecraft_version=$(grep -m1 '^minecraft_version=' gradle.properties | cut -d'=' -f2 | tr -d '\r')" >> "$GITHUB_OUTPUT"
+
+      - name: Stage only the reobfuscated mod JAR for publishing
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          mkdir -p build/release
+          mapfile -t jars < <(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | sort)
+          if [[ ${#jars[@]} -ne 1 ]]; then
+            echo "Expected exactly one non-sources mod JAR, found ${#jars[@]}" >&2
+            printf '%s\n' "${jars[@]}" >&2
+            exit 1
+          fi
+          cp "${jars[0]}" build/release/
+
+      - name: Extract current changelog
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          awk '/^## /{c++} c==1 && /^---[[:space:]]*$/{exit} c==1' CHANGELOG.md > build/changelog.md
+          test -s build/changelog.md
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: 2FGjgUh1
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          modrinth-files: 'build/release/*.jar'
+
+          curseforge-id: 1463045
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          curseforge-files: 'build/release/*.jar'
+
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-tag: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v{0}', steps.props.outputs.mod_version) }}
+          github-commitish: ${{ github.ref_name }}
+
+          name: "TW's Decoration Extension ${{ steps.props.outputs.mod_version }} (Forge)"
+          version: ${{ steps.props.outputs.mod_version }}
+          version-type: release
+          loaders: forge
+          environment: client | server
+          game-versions: ${{ steps.props.outputs.minecraft_version }}
+          changelog-file: build/changelog.md
+
+          modrinth-dependencies: |
+            656seq5J(required)
+            4he1oZzI(required)
+          curseforge-dependencies: |
+            1379029(required)
+            1573108(required)

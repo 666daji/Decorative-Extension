@@ -1,0 +1,14 @@
+# Store text files as LF and preserve LF on checkout.
+* text=auto eol=lf
+
+# Gradle wrapper scripts must keep platform-appropriate line endings.
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+
+# Binary assets are never line-ending converted.
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ogg binary
+*.webp binary

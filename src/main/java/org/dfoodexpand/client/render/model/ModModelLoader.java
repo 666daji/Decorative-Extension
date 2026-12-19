@@ -1,34 +1,25 @@
 package org.dfoodexpand.client.render.model;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.dfoodexpand.DFoodExpand;
-import org.dfoodexpand.block.entity.PicnicBasketBlockEntity;
+import org.dfoodexpand.config.ModConfigs;
+import org.dfoodexpand.config.PicnicBasketContentConfig;
 
-import java.util.ArrayList;
-import java.util.List;
 
 public class ModModelLoader {
     /**
      * 存储所有需要加载的模型标识符。
      */
-    private static final List<ResourceLocation> MODELS_TO_LOAD = new ArrayList<>();
-
     public static void initModels(ModelEvent.RegisterAdditional event) {
-        registryAllBasket();
-
-        for (ResourceLocation modelId : MODELS_TO_LOAD) {
-            event.register(modelId);
-        }
-    }
-
-    private static void registryAllBasket() {
-        for (Item item : PicnicBasketBlockEntity.CAN_PLACE_COUNT.keySet()) {
-            int i = PicnicBasketBlockEntity.CAN_PLACE_COUNT.get(item);
-            for (int l = 1; l < i + 1; l++) {
-                MODELS_TO_LOAD.add(createBasketPlaceModel(item, l));
+        for (PicnicBasketContentConfig.Entry entry : ModConfigs.picnicBasketContent().items()) {
+            Item item = BuiltInRegistries.ITEM.get(entry.item());
+            if (item == null || item == net.minecraft.world.item.Items.AIR) continue;
+            for (int count = 1; count <= entry.maxCount(); count++) {
+                event.register(createBasketPlaceModel(item, count));
             }
         }
     }
