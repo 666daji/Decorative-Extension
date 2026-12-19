@@ -263,37 +263,25 @@ public class ShelfBlockEntity extends UpPlaceBlockEntity {
 
     @Override
     public Result tryFetchItem(PlayerEntity player, BlockHitResult hit) {
-//        for (int i = this.size() - 1; i >= 0; i--) {
-//            ItemStack stack = this.getStack(i);
-//            if (!stack.isEmpty()) {
-//                // 如果是花盆且有花，先尝试取出花
-//                if (isFlowerPot(stack) && hasFlower(i)) {
-//                    return tryFetchFlower(player, i);
-//                }
-//
-//                // 直接取出物品
-//                ItemStack extractedStack = stack.copy();
-//                extractedStack.setCount(1);
-//
-//                this.fetchStacks = List.of(extractedStack.copy());
-//
-//                if (!player.isCreative() && !player.giveItemStack(extractedStack)) {
-//                    player.dropItem(extractedStack, false);
-//                }
-//
-//                stack.decrement(1);
-//                if (stack.isEmpty()) {
-//                    this.setStack(i, ItemStack.EMPTY);
-//                    // 清除花盆数据
-//                    clearFlowerId(i);
-//                }
-//
-//                this.markDirtyAndSync();
-//                return ActionResult.SUCCESS;
-//            }
-//        }
-//
-//        return ActionResult.FAIL;
+        for (int i = this.size() - 1; i >= 0; i--) {
+            ItemStack stack = this.getStack(i);
+            if (stack.isEmpty()) continue;
+
+            // 如果是花盆且有花，先取出花（花盆本身留在架上）。
+            if (isFlowerPot(stack) && hasFlower(i)) {
+                Result flowerResult = tryFetchFlower(player, i);
+                if (flowerResult.isAccepted()) return flowerResult;
+            }
+
+            // 直接取出物品
+            ItemStack extractedStack = stack.copy();
+            extractedStack.setCount(1);
+            giveOrDrop(player, extractedStack);
+            this.setStack(i, ItemStack.EMPTY);
+            clearFlowerId(i);
+            this.markDirtyAndSync();
+            return Result.of(extractedStack, ActionResult.SUCCESS);
+        }
         return Result.of(ActionResult.PASS);
     }
 
@@ -326,27 +314,38 @@ public class ShelfBlockEntity extends UpPlaceBlockEntity {
     /**
      * 尝试从花盆中取出花
      */
-    private ActionResult tryFetchFlower(PlayerEntity player, int slot) {
+    private Result tryFetchFlower(PlayerEntity player, int slot) {
         String flowerId = getFlowerId(slot);
         if (flowerId.isEmpty()) {
-            return ActionResult.FAIL;
+            return Result.of(ActionResult.PASS);
         }
 
         Block flowerBlock = Registries.BLOCK.get(new Identifier(flowerId));
+
+        if (flowerBlock == Blocks.AIR) {
+            clearFlowerId(slot);
+            this.markDirtyAndSync();
+            return Result.of(ActionResult.PASS);
+        }
 
         // 创建花的物品堆栈
         ItemStack flowerStack = new ItemStack(flowerBlock);
 
         // 给予玩家花
-        if (!player.isCreative() && !player.giveItemStack(flowerStack)) {
-            player.dropItem(flowerStack, false);
-        }
+        giveOrDrop(player, flowerStack);
 
         // 清除花盆中的花数据
         clearFlowerId(slot);
         this.markDirtyAndSync();
 
-        return ActionResult.SUCCESS;
+        return Result.of(flowerStack, ActionResult.SUCCESS);
+    }
+
+    /** 背包有空位就放进去，否则掉在玩家脚边；创造模式也正常给物品。 */
+    private static void giveOrDrop(PlayerEntity player, ItemStack stack) {
+        if (!player.giveItemStack(stack)) {
+            player.dropItem(stack, false);
+        }
     }
 
     @Override
