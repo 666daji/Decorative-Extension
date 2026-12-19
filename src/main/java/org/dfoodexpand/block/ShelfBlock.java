@@ -47,7 +47,7 @@ public class ShelfBlock extends UpPlaceBlock {
         ShelfBlockEntity shelf=(ShelfBlockEntity)entity;
         return shelf.canInsertFlower(stack) ? shelf.hasEmptyFlowerPot() : shelf.isValidItem(stack) && !entity.isFull();
     }
-    @Override public BlockState getStateForPlacement(BlockPlaceContext context) { return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()); }
+    @Override public BlockState getStateForPlacement(BlockPlaceContext context) { return defaultBlockState().setValue(FACING, context.getHorizontalDirection()); }
     @Override public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (!canSurvive(state, level, pos)) return Blocks.AIR.defaultBlockState();
         return super.updateShape(state,direction,neighbor,level,pos,neighborPos);

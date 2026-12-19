@@ -53,6 +53,7 @@ public class ModItemGroups {
                                 output.accept(ModItems.BAMBOO_CHAIR.get());
 
                                 output.accept(ModItems.HOOK.get());
+                                output.accept(ModItems.EGG_CARTON.get());
                                 output.accept(ModItems.WOODEN_SHELF.get());
                             })
                             .build());
